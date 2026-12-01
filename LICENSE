@@ -1,21 +1,3508 @@
-MIT License
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Fieldstone | Shop Independent Makers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F9;
+    --surface:#FFFFFF;
+    --ink:#12131A;
+    --muted:#6B6F7B;
+    --faint:#9599A3;
+    --line:#E7E9ED;
+    --accent:#2E4CFF;
+    --accent-ink:#1A2FCC;
+    --accent-soft:#EDF0FF;
+    --coral:#FF5A3C;
+    --green:#1B8A5A;
+    --green-soft:#E8F5EE;
+    --gold:#F5A623;
+    --radius-lg:16px;
+    --radius-md:12px;
+    --radius-sm:8px;
+    --shadow:0 1px 2px rgba(18,19,26,0.04), 0 8px 24px -12px rgba(18,19,26,0.10);
+    --shadow-hover:0 4px 10px rgba(18,19,26,0.06), 0 16px 32px -12px rgba(18,19,26,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-size:15px;
+  }
+  button, input, select, textarea{font-family:inherit;}
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+  ::-webkit-scrollbar{width:10px; height:10px;}
+  ::-webkit-scrollbar-thumb{background:#D6D9DF; border-radius:10px;}
 
-Copyright (c) 2026 jakefelxin-dot
+  @keyframes fadeInUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+  @keyframes mascotFloat{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-9px);} }
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+  /* ===== Top bar ===== */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1440px; margin:0 auto;
+    display:flex; align-items:center; gap:20px;
+    padding:14px 28px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:9px;
+    font-weight:800; font-size:18px; letter-spacing:-0.02em;
+    flex-shrink:0; cursor:pointer; border:none; background:none; color:var(--ink);
+  }
+  .logo .mark{
+    width:26px; height:26px; border-radius:8px;
+    background:linear-gradient(135deg, var(--accent), #7C5CFF);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:14px; font-weight:800;
+  }
+  .search-wrap{
+    flex:1; max-width:640px;
+    position:relative;
+  }
+  .search-wrap svg{
+    position:absolute; left:15px; top:50%; transform:translateY(-50%);
+    color:var(--faint); pointer-events:none;
+  }
+  .search-wrap input{
+    width:100%;
+    border:1.5px solid var(--line);
+    background:var(--bg);
+    border-radius:999px;
+    padding:11px 40px 11px 42px;
+    font-size:14px;
+    color:var(--ink);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .search-wrap input:focus{border-color:var(--accent); background:var(--surface); outline:none;}
+  .search-wrap input::placeholder{color:var(--faint);}
+  .search-clear{
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    width:26px; height:26px; border-radius:999px; border:none;
+    background:var(--line); color:var(--muted); cursor:pointer;
+    display:none; align-items:center; justify-content:center; font-size:14px; line-height:1;
+  }
+  .search-clear.show{display:flex;}
+  .search-clear:hover{background:#D6D9DF; color:var(--ink);}
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+  .topbar-actions{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+  .icon-btn{
+    width:40px; height:40px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--ink);
+    position:relative;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .icon-btn:hover{border-color:var(--ink); transform:translateY(-1px);}
+  .icon-btn.fav-active{color:var(--coral); border-color:var(--coral);}
+  .cart-badge{
+    position:absolute; top:-5px; right:-5px;
+    background:var(--coral); color:#fff;
+    font-size:10px; font-weight:700;
+    min-width:18px; height:18px; border-radius:999px;
+    display:flex; align-items:center; justify-content:center;
+    padding:0 4px;
+  }
+  .sell-btn{
+    background:var(--ink); color:#fff;
+    border:none; padding:10px 18px;
+    border-radius:999px; font-weight:600; font-size:13.5px;
+    cursor:pointer; white-space:nowrap; transition:background .15s ease;
+  }
+  .sell-btn:hover{background:#2b2d38;}
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+  /* ===== Layout ===== */
+  .layout{
+    max-width:1440px; margin:0 auto;
+    display:flex; align-items:flex-start;
+    gap:32px;
+    padding:28px;
+  }
+
+  /* ===== Sidebar ===== */
+  .sidebar{
+    width:264px; flex-shrink:0;
+    position:sticky; top:82px;
+    display:flex; flex-direction:column; gap:26px;
+  }
+  .sidebar-mobile-head{display:none;}
+
+  .sb-section-title{
+    font-size:11.5px; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.07em; color:var(--faint);
+    margin-bottom:12px;
+  }
+  .cat-list{list-style:none; display:flex; flex-direction:column; gap:3px;}
+  .cat-item{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:8px 10px 8px 8px;
+    border-radius:var(--radius-md);
+    font-size:14px; font-weight:500;
+    cursor:pointer; color:var(--ink);
+    border:none; background:none; width:100%; text-align:left;
+    transition:background .18s ease, color .18s ease, transform .12s ease;
+  }
+  .cat-item:hover{background:var(--bg);}
+  .cat-item:active{transform:scale(0.98);}
+  .cat-item.active{background:var(--accent-soft); color:var(--accent-ink); font-weight:700;}
+  .cat-left{display:flex; align-items:center; gap:11px;}
+  .cat-icon{
+    width:30px; height:30px; border-radius:9px;
+    background:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    font-size:14.5px; flex-shrink:0;
+    transition:background .18s ease, transform .18s ease;
+  }
+  .cat-item.active .cat-icon{background:var(--surface); box-shadow:0 1px 3px rgba(18,19,26,0.08); transform:scale(1.06);}
+  .cat-item .count{font-size:12px; color:var(--faint); font-weight:600; transition:color .18s ease;}
+  .cat-item.active .count{color:var(--accent);}
+
+  .price-slider{padding:2px 2px 0;}
+  .price-slider input[type=range]{
+    width:100%; accent-color:var(--accent); cursor:pointer;
+  }
+  .price-labels{
+    display:flex; justify-content:space-between;
+    font-size:12.5px; color:var(--muted); margin-top:6px; font-weight:500;
+  }
+
+  .check-row{
+    display:flex; align-items:center; gap:9px;
+    font-size:14px; color:var(--muted); font-weight:500;
+    padding:6px 2px; cursor:pointer;
+  }
+  .check-row input{width:16px; height:16px; accent-color:var(--accent); cursor:pointer;}
+
+  /* ===== Rating filter ===== */
+  .rating-stars{display:flex; gap:5px; margin-bottom:7px;}
+  .star-btn{
+    background:none; border:none; font-size:23px; line-height:1;
+    color:var(--line); cursor:pointer; padding:0;
+    transition:color .15s ease, transform .15s ease;
+  }
+  .star-btn:hover{transform:scale(1.18);}
+  .star-btn.active{color:var(--gold);}
+  .rating-label{font-size:12px; color:var(--muted); font-weight:600;}
+
+  .clear-filters{
+    font-size:13px; font-weight:600; color:var(--accent);
+    background:none; border:none; cursor:pointer; padding:0;
+    text-align:left;
+  }
+  .clear-filters:hover{text-decoration:underline;}
+
+  /* mobile filter toggle */
+  .filter-toggle{display:none;}
+
+  /* ===== Preference / membership cards ===== */
+  .pref-card{background:var(--accent-soft); border-radius:var(--radius-md); padding:15px;}
+  .pref-card h4{font-size:13.5px; font-weight:700; color:var(--accent-ink); margin-bottom:5px;}
+  .pref-card p{font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.45;}
+  .pref-card.member{background:var(--green-soft);}
+  .pref-card.member h4{color:var(--green);}
+  .take-quiz-btn{
+    background:var(--accent); color:#fff; border:none; padding:9px 15px;
+    border-radius:999px; font-weight:700; font-size:12.5px; cursor:pointer; width:100%;
+    transition:background .15s ease;
+  }
+  .take-quiz-btn:hover{background:var(--accent-ink);}
+  .pref-chips{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px;}
+  .pref-chip-mini{
+    font-size:11px; font-weight:600; background:var(--surface); color:var(--accent-ink);
+    padding:4px 10px; border-radius:999px;
+  }
+  .pref-edit-row{display:flex; gap:14px;}
+  .pref-edit-row button{
+    font-size:12px; font-weight:700; background:none; border:none;
+    color:var(--accent-ink); cursor:pointer; padding:0;
+  }
+  .pref-edit-row button:last-child{color:var(--muted);}
+  .pref-edit-row button:hover{text-decoration:underline;}
+
+  /* ===== Main content ===== */
+  .content{flex:1; min-width:0;}
+
+  .breadcrumb{
+    display:flex; align-items:center; gap:6px;
+    font-size:12.5px; color:var(--faint); font-weight:600; margin-bottom:14px;
+  }
+  .breadcrumb button{background:none; border:none; color:var(--accent); cursor:pointer; font-weight:600; font-size:12.5px; padding:0;}
+  .breadcrumb button:hover{text-decoration:underline;}
+
+  /* ===== Shop panel (turns into a "shelf box" when a category is active) ===== */
+  .shop-panel{
+    border:1px solid transparent;
+    border-radius:var(--radius-lg);
+    transition:background .22s ease, border-color .22s ease, box-shadow .22s ease, padding .22s ease;
+  }
+  .shop-panel.boxed{
+    background:var(--surface);
+    border-color:var(--line);
+    padding:22px 22px 26px;
+    box-shadow:var(--shadow);
+  }
+  .shelf-ribbon{
+    align-items:center; gap:14px;
+    padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line);
+    animation:fadeInUp .3s ease both;
+  }
+  .shelf-ribbon .icon{
+    width:48px; height:48px; border-radius:14px; background:var(--accent-soft);
+    display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;
+  }
+  .shelf-ribbon h2{font-size:19px; font-weight:800; letter-spacing:-0.01em;}
+  .shelf-ribbon p{font-size:12.5px; color:var(--muted); margin-top:2px;}
+
+  .content-head{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:12px;
+    margin-bottom:20px;
+  }
+  .content-head h1{
+    font-size:22px; font-weight:800; letter-spacing:-0.02em;
+  }
+  .content-head .sub{font-size:13.5px; color:var(--muted); font-weight:500; margin-top:2px;}
+
+  .sort-wrap{position:relative;}
+  .sort-wrap select{
+    appearance:none;
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    border-radius:var(--radius-sm);
+    padding:9px 34px 9px 14px;
+    font-size:13.5px; font-weight:600; color:var(--ink);
+    cursor:pointer;
+  }
+  .sort-wrap::after{
+    content:"";
+    position:absolute; right:13px; top:50%;
+    width:7px; height:7px;
+    border-right:1.6px solid var(--muted); border-bottom:1.6px solid var(--muted);
+    transform:translateY(-65%) rotate(45deg);
+    pointer-events:none;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+  }
+  @media (max-width:1180px){ .grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:620px){ .grid{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    box-shadow:var(--shadow);
+    transition:transform .15s ease, box-shadow .15s ease;
+    cursor:pointer;
+    animation:fadeInUp .35s ease both;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:var(--shadow-hover);}
+
+  .card-media{
+    height:180px; position:relative;
+  }
+  .card-media .swatch{width:100%; height:100%; background-size:cover; background-position:center;}
+  .badge-stack{
+    position:absolute; top:10px; left:10px;
+    display:flex; flex-direction:column; gap:6px; align-items:flex-start;
+  }
+  .badge{
+    font-size:10.5px; font-weight:700; padding:4px 9px; border-radius:999px;
+    text-transform:uppercase; letter-spacing:0.03em;
+  }
+  .badge.low{background:#FFF1E8; color:#B45309;}
+  .badge.out{background:#F1F2F4; color:var(--muted);}
+  .badge.mine{background:var(--ink); color:#fff;}
+  .badge.locked{background:var(--accent-ink); color:#fff;}
+  .fav-btn{
+    position:absolute; top:10px; right:10px;
+    width:32px; height:32px; border-radius:999px;
+    background:rgba(255,255,255,0.92); border:none;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--ink); backdrop-filter:blur(4px);
+    transition:transform .15s ease;
+  }
+  .fav-btn:hover{transform:scale(1.1);}
+  .fav-btn.active{color:var(--coral);}
+  .quick-add{
+    position:absolute; bottom:10px; left:10px; right:10px;
+    background:var(--ink); color:#fff;
+    border:none; padding:10px; border-radius:var(--radius-sm);
+    font-weight:600; font-size:13px; cursor:pointer;
+    opacity:0; transform:translateY(6px);
+    transition:all .15s ease;
+  }
+  .card:hover .quick-add{opacity:1; transform:translateY(0);}
+  .quick-add.added{background:var(--green);}
+
+  .card-body{padding:14px 15px 16px; display:flex; flex-direction:column; gap:4px;}
+  .maker{font-size:11.5px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:0.04em;}
+  .card-body h3{font-size:15px; font-weight:700; letter-spacing:-0.01em; line-height:1.3;}
+  .card-body .desc{font-size:12.5px; color:var(--muted); line-height:1.4; min-height:32px;}
+  .card-foot{display:flex; align-items:center; justify-content:space-between; margin-top:6px;}
+  .price{font-size:16px; font-weight:800;}
+  .rating{display:flex; align-items:center; gap:4px; font-size:12px; color:var(--muted); font-weight:600;}
+
+  .empty-state{
+    padding:80px 20px; text-align:center;
+    color:var(--muted); font-size:14px;
+    background:var(--surface); border:1px dashed var(--line); border-radius:var(--radius-lg);
+    animation:fadeIn .25s ease;
+  }
+  .shop-panel.boxed .empty-state{border:1px dashed var(--line); background:var(--bg);}
+  .empty-state strong{display:block; font-size:16px; color:var(--ink); margin-bottom:6px;}
+  .empty-cta{
+    display:none; margin:16px auto 0; background:var(--ink); color:#fff; border:none;
+    padding:10px 20px; border-radius:999px; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .empty-cta:hover{background:#2b2d38;}
+
+  /* ===== Horizontal strips (recently viewed / picked for you) ===== */
+  .strip-section{margin-top:36px;}
+  .foryou-section{margin-bottom:28px;}
+  .strip-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .strip-head .sb-section-title{margin-bottom:0;}
+  .strip-head button{
+    font-size:12px; font-weight:700; color:var(--accent); background:none; border:none; cursor:pointer;
+  }
+  .strip-head button:hover{text-decoration:underline;}
+  .h-strip{display:flex; gap:14px; overflow-x:auto; padding-bottom:6px;}
+  .strip-card{
+    flex-shrink:0; width:150px; cursor:pointer;
+    border:1px solid var(--line); border-radius:var(--radius-md); overflow:hidden;
+    background:var(--surface); transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .strip-card:hover{box-shadow:var(--shadow-hover); transform:translateY(-2px);}
+  .strip-card .swatch{height:90px; background-size:cover; background-position:center;}
+  .strip-card .sc-body{padding:9px 10px;}
+  .strip-card h4{font-size:12.5px; font-weight:700; line-height:1.3;}
+  .strip-card .price{font-size:12.5px; font-weight:800; margin-top:3px; display:block;}
+
+  /* ===== Overlay (shared) ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(18,19,26,0.45);
+    opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:80;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+
+  /* ===== Cart drawer ===== */
+  .drawer{
+    position:fixed; top:0; right:0; bottom:0; width:min(420px, 94vw);
+    background:var(--surface); z-index:90;
+    transform:translateX(100%); transition:transform .25s cubic-bezier(.4,0,.2,1);
+    display:flex; flex-direction:column;
+    box-shadow:-16px 0 40px rgba(0,0,0,0.12);
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 22px; border-bottom:1px solid var(--line);
+  }
+  .drawer-head h2{font-size:18px; font-weight:800; letter-spacing:-0.01em;}
+  .close-btn{
+    width:34px; height:34px; border-radius:999px; border:none; background:var(--bg);
+    font-size:18px; cursor:pointer; color:var(--ink); transition:background .15s ease, transform .15s ease;
+    flex-shrink:0;
+  }
+  .close-btn:hover{background:var(--line); transform:rotate(90deg);}
+
+  .ship-progress{padding:14px 22px 0;}
+  .ship-progress .msg{font-size:12.5px; font-weight:600; color:var(--ink); margin-bottom:8px;}
+  .ship-progress .msg strong{color:var(--green);}
+  .ship-bar{height:6px; border-radius:999px; background:var(--line); overflow:hidden;}
+  .ship-bar-fill{height:100%; background:var(--green); border-radius:999px; transition:width .3s ease;}
+
+  .drawer-items{flex:1; overflow-y:auto; padding:6px 22px;}
+  .drawer-item{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .drawer-item .swatch{width:58px; height:58px; border-radius:var(--radius-sm); flex-shrink:0; background-size:cover; background-position:center;}
+  .di-info{flex:1;}
+  .di-info h4{font-size:14px; font-weight:700; cursor:pointer;}
+  .di-info h4:hover{color:var(--accent);}
+  .di-info .maker{font-size:10.5px;}
+  .qty-row{display:flex; align-items:center; gap:10px; margin-top:8px;}
+  .qty-row button{
+    width:24px; height:24px; border:1px solid var(--line); background:var(--bg);
+    border-radius:999px; cursor:pointer; font-size:14px; font-weight:600;
+    display:flex; align-items:center; justify-content:center; color:var(--ink);
+  }
+  .qty-row span{font-size:13px; font-weight:700; min-width:14px; text-align:center;}
+  .di-price{font-size:14px; font-weight:800; white-space:nowrap;}
+  .remove-link{
+    font-size:11.5px; color:var(--coral); background:none; border:none;
+    cursor:pointer; padding:0; margin-top:8px; font-weight:600;
+  }
+  .drawer-empty{padding:60px 0; text-align:center; color:var(--muted); font-size:14px;}
+  .drawer-foot{border-top:1px solid var(--line); padding:18px 22px 22px;}
+
+  .discount-row{display:flex; gap:8px; margin-bottom:10px;}
+  .discount-row input{
+    flex:1; border:1.5px solid var(--line); border-radius:var(--radius-sm);
+    padding:9px 12px; font-size:13px; text-transform:uppercase;
+  }
+  .discount-row input::placeholder{text-transform:none;}
+  .discount-row button{
+    background:var(--ink); color:#fff; border:none; padding:9px 16px;
+    border-radius:var(--radius-sm); font-weight:600; font-size:12.5px; cursor:pointer; white-space:nowrap;
+  }
+  .discount-row button:hover{background:#2b2d38;}
+  .discount-error{font-size:11.5px; color:var(--coral); font-weight:600; margin:-2px 0 10px;}
+  .discount-applied{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--green-soft); color:var(--green); font-size:12.5px; font-weight:700;
+    padding:10px 12px; border-radius:var(--radius-sm); margin-bottom:12px;
+  }
+  .discount-applied button{background:none; border:none; color:var(--green); font-weight:700; cursor:pointer; font-size:11.5px; text-decoration:underline; flex-shrink:0;}
+  .member-note{font-size:11.5px; color:var(--green); font-weight:600; margin-bottom:10px;}
+
+  .total-row{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;}
+  .total-row span:first-child{font-size:13px; color:var(--muted); font-weight:600;}
+  .total-row span:last-child{font-size:14px; font-weight:700;}
+  .total-row.grand span:first-child{font-size:13px; color:var(--ink);}
+  .total-row.grand span:last-child{font-size:21px; font-weight:800;}
+  .total-row.discount span{color:var(--green) !important;}
+  .total-sub{font-size:11.5px; color:var(--faint); margin:6px 0 14px;}
+  .checkout-btn{
+    width:100%; background:var(--accent); color:#fff; border:none;
+    padding:14px; border-radius:999px; font-weight:700; font-size:14px; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .checkout-btn:hover{background:var(--accent-ink);}
+  .checkout-btn:active{transform:scale(0.98);}
+  .checkout-btn:disabled{background:var(--line); color:var(--faint); cursor:not-allowed;}
+
+  /* ===== Modals (product quick view, success, quiz, seller, subscribe) ===== */
+  .modal{
+    position:fixed; top:50%; left:50%; z-index:95;
+    width:min(760px, 92vw); max-height:88vh; overflow-y:auto;
+    background:var(--surface); border-radius:var(--radius-lg);
+    transform:translate(-50%,-42%) scale(0.96); opacity:0; pointer-events:none;
+    transition:opacity .25s cubic-bezier(.16,1,.3,1), transform .32s cubic-bezier(.16,1,.3,1);
+    box-shadow:0 24px 64px rgba(0,0,0,0.24);
+  }
+  .modal.open{transform:translate(-50%,-50%) scale(1); opacity:1; pointer-events:auto;}
+  .modal.form-modal{width:min(560px, 92vw);}
+  .modal-close{
+    position:absolute; top:16px; right:16px; z-index:2;
+    width:34px; height:34px; border-radius:999px; border:none; background:var(--surface);
+    box-shadow:var(--shadow); font-size:18px; cursor:pointer; color:var(--ink);
+    transition:transform .15s ease;
+  }
+  .modal-close:hover{transform:rotate(90deg);}
+  .modal-grid{display:grid; grid-template-columns:1fr 1fr;}
+  @media (max-width:640px){ .modal-grid{grid-template-columns:1fr;} }
+
+  .modal-media-wrap{
+    position:relative; overflow:hidden; min-height:320px;
+    border-radius:var(--radius-lg) 0 0 var(--radius-lg);
+  }
+  @media (max-width:640px){ .modal-media-wrap{border-radius:var(--radius-lg) var(--radius-lg) 0 0; min-height:240px;} }
+  .modal-media{
+    width:100%; height:100%; position:absolute; inset:0;
+    background-size:cover; background-position:center;
+    transition:transform .5s ease, opacity .2s ease;
+  }
+  .modal-media-wrap:hover .modal-media{transform:scale(1.07);}
+  .gallery-thumbs{
+    position:absolute; bottom:14px; left:50%; transform:translateX(-50%);
+    display:flex; gap:8px; z-index:2;
+  }
+  .thumb{
+    width:34px; height:34px; border-radius:8px; border:2px solid rgba(255,255,255,0.85);
+    cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.18);
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .thumb:hover{transform:scale(1.1);}
+  .thumb.active{border-color:#fff; box-shadow:0 0 0 2px var(--accent), 0 2px 6px rgba(0,0,0,.2);}
+
+  .modal-body{padding:28px 28px 26px; display:flex; flex-direction:column; gap:12px;}
+  .modal-body > *{animation:fadeInUp .4s cubic-bezier(.16,1,.3,1) both;}
+  .modal-body > *:nth-child(1){animation-delay:.02s;}
+  .modal-body > *:nth-child(2){animation-delay:.06s;}
+  .modal-body > *:nth-child(3){animation-delay:.10s;}
+  .modal-body > *:nth-child(4){animation-delay:.14s;}
+  .modal-body > *:nth-child(5){animation-delay:.18s;}
+  .modal-body > *:nth-child(6){animation-delay:.22s;}
+  .modal-body > *:nth-child(7){animation-delay:.26s;}
+  .modal-body > *:nth-child(8){animation-delay:.30s;}
+  .modal-body .maker{font-size:12px;}
+  .modal-body h2{font-size:22px; font-weight:800; letter-spacing:-0.01em;}
+  .modal-body .modal-price{font-size:22px; font-weight:800;}
+  .modal-body .modal-rating{font-size:13px; color:var(--muted); font-weight:600;}
+  .modal-body .modal-desc{font-size:13.5px; color:var(--muted); line-height:1.55;}
+  .modal-stock{font-size:12.5px; font-weight:700; padding:6px 0;}
+  .modal-stock.ok{color:var(--green);}
+  .modal-stock.low{color:#B45309;}
+  .modal-stock.out{color:var(--faint);}
+  .modal-qty-row{display:flex; align-items:center; gap:14px; margin-top:6px;}
+  .modal-qty-row .qty-row button{width:32px; height:32px; font-size:16px;}
+  .modal-qty-row .qty-row span{font-size:15px; min-width:20px;}
+  .modal-actions{display:flex; gap:10px; margin-top:8px;}
+  .modal-add-btn{
+    flex:1; background:var(--ink); color:#fff; border:none; padding:13px;
+    border-radius:999px; font-weight:700; font-size:14px; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .modal-add-btn:hover{background:#2b2d38;}
+  .modal-add-btn:active{transform:scale(0.98);}
+  .modal-add-btn:disabled{background:var(--line); color:var(--faint); cursor:not-allowed;}
+  .modal-fav-btn{
+    width:46px; height:46px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--surface); cursor:pointer; color:var(--ink); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .15s ease;
+  }
+  .modal-fav-btn:hover{transform:scale(1.08);}
+  .modal-fav-btn.active{color:var(--coral); border-color:var(--coral);}
+  .modal-meta{
+    display:flex; gap:16px; margin-top:10px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12px; color:var(--muted); font-weight:600;
+  }
+  .modal-meta span{display:flex; align-items:center; gap:5px;}
+  .lock-note{
+    font-size:12px; color:var(--accent-ink); background:var(--accent-soft);
+    padding:9px 12px; border-radius:8px; font-weight:600;
+  }
+  .mine-note{
+    font-size:12px; color:var(--muted);
+    background:var(--bg); padding:11px 12px; border-radius:10px;
+    display:flex; flex-direction:column; gap:9px;
+  }
+  .mine-note-top{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .mine-note-top .mine-note-actions{display:flex; gap:12px; flex-shrink:0;}
+  .mine-note-top button{background:none; border:none; font-weight:700; cursor:pointer; font-size:12px;}
+  .mine-note-top .move-btn{color:var(--accent-ink);}
+  .mine-note-top .remove-btn{color:var(--coral);}
+  .mine-move-row{display:none; gap:8px; align-items:center;}
+  .mine-move-row select{
+    flex:1; border:1.5px solid var(--line); border-radius:var(--radius-sm);
+    padding:7px 9px; font-size:12.5px; color:var(--ink);
+  }
+  .mine-manage-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .mine-manage-row input{
+    width:70px; border:1.5px solid var(--line); border-radius:var(--radius-sm);
+    padding:7px 9px; font-size:13px; color:var(--ink);
+  }
+  .mine-mini-btn{
+    border:none; border-radius:999px; padding:7px 13px; font-weight:700; font-size:11.5px;
+    cursor:pointer; white-space:nowrap; transition:opacity .15s ease;
+  }
+  .mine-mini-btn:hover{opacity:0.85;}
+  .mine-mini-btn.update{background:var(--accent); color:#fff;}
+  .mine-mini-btn.outstock{background:#FFF1E8; color:#B45309;}
+  .mine-mini-btn.restock{background:var(--green-soft); color:var(--green);}
+  .mine-manage-hint{font-size:11px; color:var(--faint);}
+
+  /* ===== Success modal ===== */
+  .success-modal .modal-body{align-items:center; text-align:center; padding:44px 32px;}
+  .success-icon{
+    width:64px; height:64px; border-radius:999px; background:var(--green-soft);
+    display:flex; align-items:center; justify-content:center; margin-bottom:8px;
+  }
+  .success-modal h2{font-size:20px;}
+  .success-modal .order-num{
+    font-size:13px; font-weight:700; color:var(--muted); background:var(--bg);
+    padding:8px 16px; border-radius:999px; margin:6px 0 2px;
+  }
+  .success-modal p{font-size:13.5px; color:var(--muted); max-width:360px; line-height:1.5;}
+  .success-modal .modal-add-btn{margin-top:10px; max-width:220px;}
+
+  /* ===== Quiz modal ===== */
+  .quiz-body, .seller-body{padding:30px 32px 28px; display:flex; flex-direction:column;}
+  .quiz-body h2, .seller-body h2{font-size:20px; letter-spacing:-0.01em; margin-bottom:6px;}
+  .quiz-sub{font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:20px;}
+  .tag-grid{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
+  .tag-chip{
+    padding:9px 14px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--surface); font-size:13px; font-weight:600; color:var(--muted);
+    cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+    transition:transform .12s ease, border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .tag-chip:hover{border-color:var(--faint); transform:translateY(-1px);}
+  .tag-chip.active{background:var(--accent-soft); color:var(--accent-ink); border-color:var(--accent);}
+  .quiz-actions{display:flex; align-items:center; gap:18px; margin-top:18px;}
+  .quiz-skip{background:none; border:none; color:var(--muted); font-weight:600; font-size:13px; cursor:pointer;}
+  .quiz-skip:hover{text-decoration:underline;}
+
+  /* ===== Seller modal ===== */
+  .seller-body p.intro{font-size:13px; color:var(--muted); margin-bottom:20px; line-height:1.5;}
+  .form-group{margin-bottom:14px; display:flex; flex-direction:column; gap:6px;}
+  .form-group label{font-size:12.5px; font-weight:700; color:var(--ink);}
+  .form-group label span{font-weight:500; color:var(--faint);}
+  .form-group input, .form-group select, .form-group textarea{
+    border:1.5px solid var(--line); border-radius:var(--radius-sm); padding:10px 12px;
+    font-size:13.5px; color:var(--ink); width:100%;
+  }
+  .form-group select:disabled{background:var(--bg); color:var(--faint);}
+  .form-group textarea{resize:vertical; min-height:70px;}
+  .form-row{display:flex; gap:12px;}
+  .form-row .form-group{flex:1;}
+  .stock-hint{font-size:11px; color:var(--faint); margin-top:-2px;}
+  .brand-hint{font-size:11px; color:var(--accent-ink); font-weight:600; margin:-6px 0 4px;}
+  .seller-connected-note{
+    font-size:12px; color:var(--muted); margin-bottom:18px; display:flex; align-items:center;
+    justify-content:space-between; background:var(--bg); padding:10px 12px; border-radius:var(--radius-sm);
+  }
+  .seller-connected-note button{background:none; border:none; color:var(--coral); font-weight:700; cursor:pointer; font-size:11.5px;}
+  .google-btn{
+    display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+    border:1.5px solid var(--line); background:var(--surface); padding:12px; border-radius:999px;
+    font-weight:600; font-size:14px; cursor:pointer; margin-top:6px;
+  }
+  .google-btn:hover{border-color:var(--ink);}
+
+  .image-upload-row{display:flex; align-items:center; gap:12px;}
+  .image-preview{
+    width:64px; height:64px; border-radius:10px; background:var(--surface);
+    border:1.5px dashed var(--line); display:flex; align-items:center; justify-content:center;
+    overflow:hidden; font-size:9.5px; color:var(--faint); text-align:center; flex-shrink:0; padding:4px;
+  }
+  .image-preview img{width:100%; height:100%; object-fit:cover; border-radius:8px;}
+  .upload-btn{
+    background:var(--surface); border:1.5px solid var(--line); padding:9px 14px;
+    border-radius:999px; font-weight:600; font-size:12.5px; cursor:pointer;
+    transition:border-color .15s ease; display:inline-block;
+  }
+  .upload-btn:hover{border-color:var(--ink);}
+
+  /* ===== Subscribe modal ===== */
+  .sub-plans{display:flex; gap:12px; margin:16px 0;}
+  .sub-plan-btn{
+    flex:1; border:1.5px solid var(--line); border-radius:var(--radius-md); padding:16px;
+    background:var(--surface); cursor:pointer; text-align:left;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .sub-plan-btn:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .sub-plan-name{font-size:13px; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:6px;}
+  .sub-badge{background:var(--accent-soft); color:var(--accent-ink); font-size:10px; font-weight:700; padding:2px 7px; border-radius:999px;}
+  .sub-plan-price{font-size:19px; font-weight:800;}
+  .sub-plan-price span{font-size:11px; font-weight:600; color:var(--muted);}
+  .sub-perks{display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted); font-weight:600; margin-bottom:6px;}
+  .sub-fineprint{font-size:11px; color:var(--faint); line-height:1.5;}
+
+  /* ===== Terms box (shared by subscribe + onboarding) ===== */
+  .terms-box{
+    max-height:220px; overflow-y:auto; background:var(--bg); border-radius:var(--radius-md);
+    padding:16px; font-size:12.5px; color:var(--muted); line-height:1.6; display:flex; flex-direction:column; gap:10px;
+  }
+  .terms-box strong{color:var(--ink);}
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:#fff; font-size:13px; font-weight:600;
+    padding:12px 20px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:all .25s ease; z-index:99;
+    max-width:90vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ===== Mascot ===== */
+  .mascot-wrap{
+    position:fixed; left:20px; bottom:20px; z-index:70;
+    display:flex; flex-direction:column; align-items:flex-start;
+    transition:transform 1.6s cubic-bezier(.45,.05,.3,1);
+  }
+  .mascot-btn{
+    width:64px; height:64px; border-radius:999px; border:none; cursor:pointer; padding:0;
+    background:var(--surface); box-shadow:var(--shadow-hover);
+    display:flex; align-items:center; justify-content:center;
+    animation:mascotFloat 3.2s ease-in-out infinite;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mascot-btn svg{overflow:visible; display:block;}
+  .mascot-btn.hop{animation:mascotHop .75s cubic-bezier(.3,.7,.4,1);}
+  .mascot-btn.wiggle{animation:mascotWiggle .65s ease-in-out;}
+  .mascot-btn.spin{animation:mascotSpin .9s cubic-bezier(.4,.1,.3,1);}
+  .mascot-wrap.walking .mascot-btn{animation:mascotWalkBob .42s ease-in-out infinite;}
+  .mascot-wrap.asleep .mascot-btn{animation:mascotBreathe 4s ease-in-out infinite;}
+  #armRWrap{transform-origin:87px 54px;}
+  .mascot-btn.wave #armRWrap{animation:armWave .5s ease-in-out 4;}
+  .mascot-btn svg .eye{transform-box:fill-box; transform-origin:center; animation:mascotBlink 4.8s infinite;}
+  .mascot-wrap.asleep .eye{animation:none; transform:scaleY(.08);}
+  #mascotZzz{opacity:0;}
+  .mascot-wrap.asleep #mascotZzz{animation:zzzFloat 2.4s ease-in-out infinite;}
+  .mascot-bubble{
+    position:absolute; bottom:78px; left:0; width:230px;
+    background:var(--ink); color:#fff; font-size:12.5px; line-height:1.5; font-weight:500;
+    padding:13px 30px 13px 15px; border-radius:14px 14px 14px 4px;
+    box-shadow:var(--shadow-hover);
+    opacity:0; transform:translateY(8px) scale(0.96); transform-origin:bottom left;
+    pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+  }
+  .mascot-bubble.show{opacity:1; transform:translateY(0) scale(1); pointer-events:auto;}
+  .mascot-bubble-close{
+    position:absolute; top:8px; right:9px; background:none; border:none; color:rgba(255,255,255,0.7);
+    font-size:14px; cursor:pointer; line-height:1; padding:2px;
+  }
+  .mascot-bubble-close:hover{color:#fff;}
+  .mascot-particle{
+    position:absolute; bottom:50px; left:20px; font-size:17px; pointer-events:none;
+    opacity:0; animation:particleUp 1.5s ease-out forwards;
+  }
+  @keyframes mascotHop{
+    0%{transform:translateY(0) scale(1,1);}
+    20%{transform:translateY(0) scale(1.1,.88);}
+    50%{transform:translateY(-26px) scale(.94,1.08);}
+    80%{transform:translateY(0) scale(1.08,.9);}
+    100%{transform:translateY(0) scale(1,1);}
+  }
+  @keyframes mascotWiggle{
+    0%,100%{transform:rotate(0);} 20%{transform:rotate(-10deg);} 40%{transform:rotate(9deg);}
+    60%{transform:rotate(-6deg);} 80%{transform:rotate(4deg);}
+  }
+  @keyframes mascotSpin{
+    0%{transform:translateY(0) rotate(0);} 40%{transform:translateY(-22px) rotate(180deg);}
+    100%{transform:translateY(0) rotate(360deg);}
+  }
+  @keyframes mascotWalkBob{
+    0%,100%{transform:translateY(0) rotate(-3deg);} 50%{transform:translateY(-6px) rotate(3deg);}
+  }
+  @keyframes mascotBreathe{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.04);} }
+  @keyframes mascotBlink{ 0%,92%,100%{transform:scaleY(1);} 95%{transform:scaleY(.08);} }
+  @keyframes armWave{ 0%,100%{transform:rotate(0);} 50%{transform:rotate(-55deg);} }
+  @keyframes zzzFloat{
+    0%{transform:translate(0,4px); opacity:0;} 30%{opacity:1;} 100%{transform:translate(6px,-8px); opacity:0;}
+  }
+  @keyframes particleUp{
+    0%{opacity:0; transform:translate(0,0) scale(.6);}
+    15%{opacity:1;}
+    100%{opacity:0; transform:translate(var(--dx,20px),-78px) scale(1.15);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .mascot-btn, .mascot-btn *{animation:none !important;}
+    .mascot-wrap{transition:none;}
+  }
+
+  
+  @media (max-width:900px){
+    .layout{flex-direction:column;}
+    .filter-toggle{
+      display:flex; align-items:center; gap:8px;
+      border:1.5px solid var(--line); background:var(--surface);
+      padding:9px 16px; border-radius:999px; font-weight:600; font-size:13.5px;
+      cursor:pointer; margin-bottom:16px;
+    }
+    .sidebar{
+      position:fixed; top:0; left:0; bottom:0; z-index:92;
+      width:min(300px, 85vw);
+      background:var(--surface);
+      padding:22px; gap:24px;
+      transform:translateX(-100%);
+      transition:transform .28s cubic-bezier(.4,0,.2,1);
+      box-shadow:18px 0 44px rgba(0,0,0,0.16);
+      overflow-y:auto;
+    }
+    .sidebar.open{transform:translateX(0);}
+    .sidebar-mobile-head{
+      display:flex; align-items:center; justify-content:space-between;
+      padding-bottom:14px; margin-bottom:-4px; border-bottom:1px solid var(--line);
+    }
+    .sidebar-mobile-head span{font-size:16px; font-weight:800; letter-spacing:-0.01em;}
+    .sb-block{width:100%;}
+  }
+
+  /* ===== Mobile polish ===== */
+  body{overflow-x:hidden;}
+  .sell-short{display:none;}
+  .move-link{
+    background:none; border:none; color:var(--accent-ink); font-weight:700; font-size:11.5px;
+    cursor:pointer; padding:0; text-align:left; margin-top:4px;
+  }
+  .move-link:hover{text-decoration:underline;}
+
+  @media (hover:none){
+    .quick-add{opacity:1; transform:none;}
+    .card:hover{transform:none; box-shadow:var(--shadow);}
+  }
+
+  @media (max-width:900px){
+    .layout{gap:0;}
+  }
+
+  @media (max-width:720px){
+    .topbar-inner{flex-wrap:wrap; gap:10px 12px; padding:10px 14px;}
+    .logo{font-size:17px;}
+    .search-wrap{order:3; flex:1 1 100%; max-width:none;}
+    .topbar-actions{margin-left:auto; gap:8px;}
+    .icon-btn{width:38px; height:38px;}
+    .sell-btn{padding:9px 14px; font-size:12.5px;}
+    .sell-full{display:none;}
+    .sell-short{display:inline;}
+  }
+
+  @media (max-width:640px){
+    .layout{padding:14px 12px 100px;}
+    .shop-panel.boxed{padding:14px 12px 18px;}
+    .shelf-ribbon{padding-bottom:14px; margin-bottom:14px;}
+    .shelf-ribbon .icon{width:40px; height:40px; font-size:19px;}
+    .content-head{margin-bottom:14px;}
+
+    .grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;}
+    .card-media{height:128px;}
+    .card-body{padding:10px 11px 12px;}
+    .card-body h3{font-size:13.5px;}
+    .card-body .desc{display:none;}
+    .maker{font-size:10px;}
+    .price{font-size:14.5px;}
+    .rating{font-size:11px;}
+    .quick-add{font-size:11.5px; padding:7px; left:7px; right:7px; bottom:7px;}
+    .fav-btn{width:30px; height:30px; top:7px; right:7px;}
+    .badge-stack{top:7px; left:7px;}
+    .badge{font-size:9.5px; padding:3px 7px;}
+    .strip-card{width:132px;}
+
+    /* modals become bottom sheets */
+    .modal, .modal.form-modal{
+      width:100vw; max-width:100vw; top:auto; bottom:0; left:0;
+      max-height:92vh; border-radius:20px 20px 0 0;
+      transform:translateY(40px); padding-bottom:env(safe-area-inset-bottom);
+    }
+    .modal.open{transform:translateY(0);}
+    .modal-grid{grid-template-columns:1fr;}
+    .modal-media-wrap{min-height:230px; border-radius:20px 20px 0 0;}
+    .modal-body{padding:20px 18px 22px;}
+    .modal-body h2{font-size:19px;}
+    .modal-meta{flex-wrap:wrap; gap:8px 14px;}
+    .mine-note-top{flex-wrap:wrap;}
+    .quiz-body, .seller-body{padding:24px 18px 22px;}
+    .form-row{flex-direction:column; gap:0;}
+    .sub-plans{flex-direction:column;}
+    .image-upload-row{flex-wrap:wrap;}
+    .tag-chip{padding:8px 12px; font-size:12.5px;}
+
+    .drawer{width:100vw;}
+    .toast{bottom:92px;}
+
+    .mascot-wrap{left:12px; bottom:calc(12px + env(safe-area-inset-bottom));}
+    .mascot-btn{width:56px; height:56px;}
+    .mascot-btn svg{width:40px; height:40px;}
+    .mascot-bubble{width:196px; bottom:68px;}
+
+    /* 16px inputs stop iOS from zooming on focus */
+    input, select, textarea{font-size:16px !important;}
+  }
+
+  @media (max-width:380px){
+    .grid{grid-template-columns:1fr;}
+    .card-media{height:150px;}
+  }
+
+
+  /* ===== v10: sidebar lists ===== */
+  .sidebar{max-height:calc(100vh - 100px); overflow-y:auto; padding:2px 8px 28px 2px; scrollbar-width:thin;}
+  .sb-sub{font-size:12px; color:var(--muted); margin:-6px 0 12px; line-height:1.45;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:7px;}
+  .fchip{
+    border:1.5px solid var(--line); background:var(--surface); color:var(--muted);
+    border-radius:999px; padding:7px 12px; font-size:12.5px; font-weight:600; cursor:pointer;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .fchip small{font-size:11px; color:var(--faint); font-weight:700;}
+  .fchip:hover{border-color:var(--faint); transform:translateY(-1px);}
+  .fchip.active{background:var(--accent-soft); color:var(--accent-ink); border-color:var(--accent);}
+  .fchip.active small{color:var(--accent);}
+  .show-more{background:none; border:none; color:var(--accent); font-weight:700; font-size:12.5px; cursor:pointer; padding:10px 10px 0; text-align:left;}
+  .show-more:hover{text-decoration:underline;}
+  .maker-list, .band-list, .help-list{list-style:none; display:flex; flex-direction:column; gap:3px; margin-bottom:6px;}
+  .maker-item, .band-item, .help-item{
+    display:flex; align-items:center; gap:10px; width:100%; border:none; background:none;
+    border-radius:var(--radius-md); padding:8px 10px; cursor:pointer; text-align:left;
+    font-size:13.5px; font-weight:500; color:var(--ink);
+    transition:background .18s ease, color .18s ease, transform .12s ease;
+  }
+  .maker-item:hover, .band-item:hover, .help-item:hover{background:var(--bg);}
+  .maker-item:active, .band-item:active, .help-item:active{transform:scale(0.98);}
+  .maker-item.active, .band-item.active{background:var(--accent-soft); color:var(--accent-ink); font-weight:700;}
+  .maker-item .count, .band-item .count{margin-left:auto; font-size:12px; color:var(--faint); font-weight:600;}
+  .maker-item.active .count, .band-item.active .count{color:var(--accent);}
+  .maker-avatar{
+    width:26px; height:26px; border-radius:50%; flex-shrink:0; color:#fff; font-weight:800; font-size:12px;
+    background:linear-gradient(135deg, var(--accent), #7C5CFF); display:flex; align-items:center; justify-content:center;
+  }
+  .maker-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .band-label{flex:0 1 auto;}
+  .tagplus{font-size:9.5px; font-weight:800; background:var(--accent-soft); color:var(--accent-ink); padding:2px 7px; border-radius:999px; letter-spacing:.02em;}
+  .band-item.active .tagplus{background:var(--surface);}
+  .hi-icon{width:32px; height:32px; border-radius:10px; background:var(--bg); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;}
+  .hi-text strong{display:block; font-size:13px; font-weight:700;}
+  .hi-text small{display:block; font-size:11.5px; color:var(--muted); font-weight:500; margin-top:1px;}
+  .sb-empty{font-size:12px; color:var(--faint); padding:4px 2px; line-height:1.5;}
+  .price-slider{margin-top:10px;}
+  .price-tag{display:flex; align-items:baseline; gap:4px; margin:2px 0;}
+  .price-tag strong{font-size:23px; font-weight:800; letter-spacing:-0.02em; color:var(--ink);}
+  .price-tag span{font-size:12px; color:var(--muted); font-weight:600;}
+  .price-tag .from{margin-right:2px;}
+  .price-alt{font-size:11.5px; color:var(--accent-ink); font-weight:700; margin-bottom:8px;}
+  .pref-card.member .price-tag strong{color:var(--green);}
+  .badge.cond{background:var(--accent-soft); color:var(--accent-ink);}
+
+  /* ===== v10: team + terms popups ===== */
+  .team-list{display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow:auto; margin:16px 0;}
+  .team-row{display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:12px; background:var(--bg);}
+  .team-row.lead{background:var(--accent-soft);}
+  .team-row strong{display:block; font-size:14px;}
+  .team-row small{display:block; font-size:12px; color:var(--muted); margin-top:1px;}
+  .team-row em{margin-left:auto; font-style:normal; font-size:10.5px; font-weight:800; background:var(--accent); color:#fff; padding:3px 9px; border-radius:999px;}
+  .avatar{width:38px; height:38px; border-radius:50%; flex-shrink:0; color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center;}
+  .claude-credit{font-size:12.5px; color:var(--ink); font-weight:600; padding:12px 14px; border-radius:12px; background:linear-gradient(90deg,#FFF1E8,#F1EAFF);}
+
+  /* ===== v10: gmail sign-in ===== */
+  .modal-close-light{background:rgba(255,255,255,.2); color:#fff; box-shadow:none; backdrop-filter:blur(6px);}
+  .connect-hero, .sub-hero{
+    position:relative; overflow:hidden; color:#fff; text-align:center;
+    background:linear-gradient(135deg,#1A2FCC 0%,#5B4BFF 55%,#8C5CFF 100%);
+  }
+  .connect-hero{padding:38px 28px 30px;}
+  .connect-hero h2{font-size:24px; font-weight:800; letter-spacing:-0.02em; margin:16px 0 6px; position:relative;}
+  .connect-hero p{font-size:13.5px; opacity:.85; line-height:1.55; position:relative;}
+  .orb{position:absolute; border-radius:50%; filter:blur(30px); opacity:.55; animation:orbDrift 9s ease-in-out infinite;}
+  .orb.o1{width:150px; height:150px; background:#FF8A6B; left:-40px; top:-50px;}
+  .orb.o2{width:130px; height:130px; background:#43D9AD; right:-30px; bottom:-60px; animation-delay:-3s;}
+  .orb.o3{width:90px; height:90px; background:#FFD166; right:30%; top:-40px; animation-delay:-6s;}
+  @keyframes orbDrift{0%,100%{transform:translate(0,0);}50%{transform:translate(22px,16px);}}
+  .connect-badge{
+    position:relative; width:62px; height:62px; margin:0 auto; border-radius:50%; background:#fff;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,.25);
+    animation:badgePop .7s cubic-bezier(.2,1.3,.4,1) both;
+  }
+  .connect-badge::after{content:""; position:absolute; inset:-8px; border-radius:50%; border:2px solid rgba(255,255,255,.5); animation:ringPulse 2.2s ease-out infinite;}
+  @keyframes badgePop{from{transform:scale(.4); opacity:0;} to{transform:scale(1); opacity:1;}}
+  @keyframes ringPulse{0%{transform:scale(.85); opacity:.9;} 100%{transform:scale(1.4); opacity:0;}}
+  .connect-body{padding:24px 28px 26px;}
+  .connect-perks{list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:22px;}
+  .connect-perks li{display:flex; align-items:center; gap:13px; animation:fadeInUp .5s ease both;}
+  .connect-perks li:nth-child(2){animation-delay:.08s;} .connect-perks li:nth-child(3){animation-delay:.16s;}
+  .connect-perks li > span{width:40px; height:40px; border-radius:12px; background:var(--accent-soft); display:flex; align-items:center; justify-content:center; font-size:19px; flex-shrink:0;}
+  .connect-perks strong{display:block; font-size:14px;}
+  .connect-perks small{display:block; font-size:12.5px; color:var(--muted); margin-top:1px;}
+  .gm-field{position:relative; display:block; border:1.5px solid var(--line); border-radius:14px; background:var(--surface); transition:border-color .2s ease, box-shadow .2s ease;}
+  .gm-field:focus-within{border-color:var(--accent); box-shadow:0 0 0 4px rgba(46,76,255,.12);}
+  .gm-field.valid{border-color:var(--green);}
+  .gm-field.valid:focus-within{box-shadow:0 0 0 4px rgba(27,138,90,.14);}
+  .gm-field.invalid{border-color:var(--coral); box-shadow:0 0 0 4px rgba(255,90,60,.1);}
+  .gm-field input{width:100%; border:none; outline:none; background:none; padding:24px 44px 9px 16px; font-size:15px; color:var(--ink); border-radius:14px;}
+  .gm-label{position:absolute; left:16px; top:18px; font-size:15px; color:var(--faint); pointer-events:none; transition:all .18s ease; transform-origin:left top;}
+  .gm-field input:focus + .gm-label, .gm-field input:not(:placeholder-shown) + .gm-label{top:8px; font-size:11px; font-weight:700; color:var(--accent-ink); letter-spacing:.02em;}
+  .gm-status{position:absolute; right:14px; top:50%; transform:translateY(-50%); color:var(--green); font-weight:800;}
+  .gm-field.shake{animation:fieldShake .4s ease;}
+  @keyframes fieldShake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(3px);}}
+  .gm-error{min-height:18px; font-size:12px; color:var(--coral); font-weight:600; margin:7px 2px 6px;}
+  .google-btn.big{padding:14px; font-size:14.5px; border-width:1.5px; box-shadow:0 2px 10px rgba(18,19,26,.06); transition:transform .15s ease, box-shadow .2s ease, border-color .15s ease;}
+  .google-btn.big:hover{transform:translateY(-1px); box-shadow:0 8px 22px rgba(18,19,26,.12);}
+  .google-btn.big:disabled{opacity:.85; cursor:progress; transform:none;}
+  .google-btn.loading span::before{content:""; display:inline-block; width:14px; height:14px; margin-right:9px; vertical-align:-2px; border:2px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .connect-fine{font-size:11.5px; color:var(--faint); text-align:center; margin-top:12px; line-height:1.5;}
+  .connect-success{display:flex; flex-direction:column; align-items:center; text-align:center; padding:18px 0 8px; animation:fadeIn .3s ease;}
+  .cs-check{width:78px; height:78px; fill:none; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;}
+  .cs-ring{stroke:var(--green); stroke-dasharray:146; stroke-dashoffset:146; animation:csDraw .6s ease forwards;}
+  .cs-tick{stroke:var(--green); stroke-dasharray:40; stroke-dashoffset:40; animation:csDraw .4s ease .45s forwards;}
+  @keyframes csDraw{to{stroke-dashoffset:0;}}
+  .cs-avatar{width:46px; height:46px; margin-top:14px; border-radius:50%; background:linear-gradient(135deg,var(--accent),#7C5CFF); color:#fff; font-weight:800; font-size:19px; display:flex; align-items:center; justify-content:center; animation:badgePop .5s cubic-bezier(.2,1.3,.4,1) .5s both;}
+  .connect-success h3{font-size:19px; margin-top:12px; animation:fadeInUp .4s ease .6s both;}
+  .connect-success p{font-size:13px; color:var(--muted); margin-top:4px; animation:fadeInUp .4s ease .7s both;}
+  .seller-connected-note{background:var(--green-soft); border:1px solid rgba(27,138,90,.18);}
+  .sc-left{display:flex; align-items:center; gap:10px; min-width:0;}
+  .sc-left strong{display:block; font-size:13px; color:var(--ink);}
+  .sc-left small{display:block; font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis;}
+  .sc-avatar{width:32px; height:32px; border-radius:50%; background:var(--green); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+
+  /* ===== v10: Fieldstone+ plans ===== */
+  .sub-hero{padding:30px 28px 24px;}
+  .sub-hero h2{font-size:23px; font-weight:800; letter-spacing:-0.02em; margin:10px 0 6px; position:relative;}
+  .sub-hero p{font-size:13.5px; opacity:.88; line-height:1.55; position:relative;}
+  .sub-lock{position:relative; width:52px; height:52px; margin:0 auto; border-radius:16px; background:rgba(255,255,255,.18); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; font-size:24px; animation:badgePop .6s cubic-bezier(.2,1.3,.4,1) both;}
+  .sub-body{padding:22px 28px 26px;}
+  .sub-body .sub-plans{margin:0 0 18px;}
+  .sub-plan-btn{position:relative;}
+  .sub-plan-btn.best{border-color:var(--accent); background:linear-gradient(180deg,var(--accent-soft),#fff 70%);}
+  .sub-plan-price{font-size:24px; letter-spacing:-0.02em;}
+  .sub-plan-note{font-size:11.5px; color:var(--muted); margin-top:7px; line-height:1.45;}
+  .sub-plan-note s{color:var(--faint);}
+  .sub-plan-btn.best .sub-plan-note{color:var(--accent-ink); font-weight:600;}
+  .sub-badge{background:var(--accent); color:#fff;}
+
+  /* ===== v10: onboarding ===== */
+  .ob{
+    position:fixed; inset:0; z-index:200; overflow:hidden; color:#fff; background:#0B0C12;
+    display:flex; align-items:center; justify-content:center; padding:24px 20px 170px;
+    clip-path:circle(150% at 50% 50%);
+    transition:clip-path .8s cubic-bezier(.7,0,.2,1), opacity .5s ease .3s;
+  }
+  .ob.closing{clip-path:circle(0% at 50% 88%); opacity:0; pointer-events:none;}
+  .ob-bg{position:absolute; inset:0; pointer-events:none;}
+  .ob-blob{position:absolute; border-radius:50%; filter:blur(72px); opacity:.55; translate:calc(var(--px,0) * 60px) calc(var(--py,0) * 40px); animation:obFloat 18s ease-in-out infinite;}
+  .ob-blob.b1{width:46vmax; height:46vmax; left:-12vmax; top:-16vmax; background:#2E4CFF;}
+  .ob-blob.b2{width:40vmax; height:40vmax; right:-12vmax; top:8vh; background:#7C5CFF; animation-duration:23s; animation-delay:-6s;}
+  .ob-blob.b3{width:34vmax; height:34vmax; left:24vw; bottom:-20vmax; background:#FF5A3C; opacity:.32; animation-delay:-11s;}
+  @keyframes obFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(4vmax,3vmax) scale(1.08);}66%{transform:translate(-3vmax,5vmax) scale(.95);}}
+  .ob-spot{position:absolute; inset:0; background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%), rgba(255,255,255,.1), transparent 60%);}
+  .ob-grid{
+    position:absolute; inset:0; background-size:56px 56px;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    -webkit-mask-image:radial-gradient(ellipse at center, #000 15%, transparent 70%); mask-image:radial-gradient(ellipse at center, #000 15%, transparent 70%);
+  }
+  .ob-stage{position:relative; z-index:2; width:100%; display:flex; justify-content:center;}
+  .ob-card{
+    width:min(620px,100%); max-height:calc(100vh - 200px); overflow-y:auto; overflow-x:hidden;
+    border-radius:30px; padding:40px 40px 26px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(26px) saturate(140%); backdrop-filter:blur(26px) saturate(140%);
+    box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+    animation:obCardIn .9s cubic-bezier(.2,.9,.2,1) both; scrollbar-width:thin;
+  }
+  @keyframes obCardIn{from{opacity:0; transform:translateY(40px) scale(.94);} to{opacity:1; transform:none;}}
+  .ob-panel{transition:opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1), filter .5s ease;}
+  .ob-panel.leaving{opacity:0; transform:translateX(-56px) scale(.97); filter:blur(10px); transition-duration:.34s; transition-timing-function:cubic-bezier(.4,0,.2,1);}
+  .ob-panel.pre{opacity:0; transform:translateX(56px) scale(.97); filter:blur(10px); transition:none;}
+  .ob-eyebrow{display:inline-flex; align-items:center; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.75); padding:7px 13px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);}
+  .ob-title{font-size:clamp(28px,5.2vw,42px); line-height:1.1; font-weight:800; letter-spacing:-0.03em; margin:14px 0 14px; color:#fff;}
+  .ob-w{display:inline-block; animation:obWord .85s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i,0) * 80ms + 120ms);}
+  @keyframes obWord{from{opacity:0; transform:translateY(26px) rotate(3deg); filter:blur(12px);} to{opacity:1; transform:none; filter:blur(0);}}
+  .ob-grad{background:linear-gradient(90deg,#8FA4FF,#C7A8FF 50%,#FF9E8A); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;}
+  .ob-in{animation:obIn .75s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i,0) * 70ms + 120ms);}
+  @keyframes obIn{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;}}
+  .ob-lede{font-size:15.5px; color:rgba(255,255,255,.74); line-height:1.65; max-width:46ch;}
+  .ob-actions{display:flex; align-items:center; gap:12px; margin-top:28px;}
+  .ob-btn{border:none; cursor:pointer; font-weight:700; font-size:14.5px; border-radius:999px; padding:14px 24px; display:inline-flex; align-items:center; justify-content:center; gap:10px; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease, background .2s ease, color .2s ease;}
+  .ob-btn.primary{background:#fff; color:#0B0C12; flex:1; box-shadow:0 8px 30px rgba(143,164,255,.35);}
+  .ob-btn.primary:hover{transform:translateY(-2px); box-shadow:0 14px 40px rgba(143,164,255,.5);}
+  .ob-btn.primary:active{transform:scale(.98);}
+  .ob-btn.primary svg{transition:transform .25s ease;}
+  .ob-btn.primary:hover svg{transform:translateX(4px);}
+  .ob-btn.primary:disabled{background:rgba(255,255,255,.12); color:rgba(255,255,255,.4); box-shadow:none; cursor:not-allowed; transform:none;}
+  .ob-btn.ghost{background:none; color:rgba(255,255,255,.65); padding:14px 16px;}
+  .ob-btn.ghost:hover{color:#fff;}
+  .ob-pebble{position:relative; width:104px; height:104px; margin:0 0 14px; animation:obPebble 4s ease-in-out infinite;}
+  .ob-pebble svg{width:100%; height:100%; overflow:visible; filter:drop-shadow(0 14px 24px rgba(0,0,0,.4));}
+  .ob-pebble .ob-eye{transform-box:fill-box; transform-origin:center; animation:mascotBlink 4.6s infinite;}
+  .ob-shadow{position:absolute; left:50%; bottom:-16px; width:64px; height:10px; margin-left:-32px; border-radius:50%; background:rgba(0,0,0,.45); filter:blur(5px); animation:obShadow 4s ease-in-out infinite;}
+  @keyframes obPebble{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-12px) rotate(2deg);}}
+  @keyframes obShadow{0%,100%{transform:scale(1); opacity:.5;}50%{transform:scale(.7); opacity:.3;}}
+  .ob-features{display:flex; flex-direction:column; gap:10px; margin:22px 0 2px;}
+  .ob-feature{display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border-radius:18px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); transition:transform .25s ease, background .25s ease;}
+  .ob-feature:hover{transform:translateX(4px); background:rgba(255,255,255,.1);}
+  .ob-ficon{width:40px; height:40px; border-radius:12px; background:rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;}
+  .ob-feature strong{display:block; font-size:14.5px; margin-bottom:3px;}
+  .ob-feature p{font-size:13px; color:rgba(255,255,255,.66); line-height:1.5;}
+  .ob-team{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0 4px; max-height:290px; overflow:auto; padding-right:4px;}
+  .ob-member{display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:16px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); min-width:0;}
+  .ob-member.lead{grid-column:1 / -1; background:linear-gradient(135deg, rgba(46,76,255,.38), rgba(124,92,255,.3)); border-color:rgba(143,164,255,.45);}
+  .ob-member strong{display:block; font-size:13.5px;}
+  .ob-member small{display:block; font-size:11.5px; color:rgba(255,255,255,.6); margin-top:1px;}
+  .ob-member em{margin-left:auto; font-style:normal; font-size:10.5px; font-weight:800; background:#fff; color:#0B0C12; padding:3px 9px; border-radius:999px;}
+  .ob-claude{margin-top:14px; padding:12px 14px; border-radius:14px; background:linear-gradient(90deg, rgba(255,158,138,.2), rgba(199,168,255,.2)); border:1px solid rgba(255,255,255,.14); font-size:13px; color:rgba(255,255,255,.9); font-weight:600;}
+  .ob-terms{max-height:230px; overflow:auto; margin-top:16px; padding:16px 18px; border-radius:16px; background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.1); font-size:12.5px; line-height:1.65; color:rgba(255,255,255,.74); display:flex; flex-direction:column; gap:10px;}
+  .ob-terms strong{color:#fff;}
+  .ob-check{position:relative; display:flex; align-items:center; gap:12px; margin-top:16px; cursor:pointer; font-size:13.5px; color:rgba(255,255,255,.88); font-weight:600; user-select:none;}
+  .ob-check input{position:absolute; opacity:0; width:1px; height:1px;}
+  .ob-box{width:24px; height:24px; border-radius:8px; border:1.5px solid rgba(255,255,255,.4); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .2s ease, border-color .2s ease, transform .2s ease;}
+  .ob-box svg{width:16px; height:16px; fill:none; stroke:#0B0C12; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:24; stroke-dashoffset:24; transition:stroke-dashoffset .3s ease .05s;}
+  .ob-check:hover .ob-box{transform:scale(1.06);}
+  .ob-check input:checked + .ob-box{background:#fff; border-color:#fff;}
+  .ob-check input:checked + .ob-box svg{stroke-dashoffset:0;}
+  .ob-check input:focus-visible + .ob-box{outline:2px solid #8FA4FF; outline-offset:2px;}
+  .ob-dots{display:flex; justify-content:center; gap:7px; margin-top:22px;}
+  .ob-dot{width:7px; height:7px; border-radius:99px; background:rgba(255,255,255,.22); transition:width .4s cubic-bezier(.2,.8,.2,1), background .3s ease;}
+  .ob-dot.done{background:rgba(255,255,255,.5);}
+  .ob-dot.on{width:26px; background:#fff;}
+  .ob-credits{position:absolute; left:0; right:0; bottom:0; z-index:3; padding:16px 0 calc(18px + env(safe-area-inset-bottom)); border-top:1px solid rgba(255,255,255,.1); background:linear-gradient(to top, rgba(11,12,18,.92), rgba(11,12,18,.55)); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);}
+  .ob-credit-label{display:flex; flex-direction:column; align-items:center; gap:3px; margin-bottom:12px; text-align:center; padding:0 16px;}
+  .ob-credit-label strong{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.92);}
+  .ob-credit-label span{font-size:12px; color:rgba(255,255,255,.55);}
+  .ob-marquee{overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+  .ob-track{display:flex; gap:12px; width:max-content; animation:obMarquee 48s linear infinite;}
+  .ob-marquee:hover .ob-track{animation-play-state:paused;}
+  .ob-chip{display:inline-flex; align-items:center; gap:9px; padding:6px 14px 6px 6px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); white-space:nowrap;}
+  .ob-chip i{width:26px; height:26px; border-radius:50%; font-style:normal; font-size:10.5px; font-weight:800; color:#fff; display:flex; align-items:center; justify-content:center;}
+  .ob-chip b{font-size:12.5px; font-weight:700;}
+  .ob-chip em{font-style:normal; font-size:11.5px; color:rgba(255,255,255,.55);}
+  @keyframes obMarquee{to{transform:translateX(-50%);}}
+  @media (max-width:640px){
+    .ob{padding:16px 14px 176px;}
+    .ob-card{padding:28px 22px 20px; border-radius:26px; max-height:calc(100vh - 196px);}
+    .ob-team{grid-template-columns:1fr; max-height:240px;}
+    .ob-actions{flex-wrap:wrap;}
+    .ob-btn{padding:13px 20px;}
+    .ob-pebble{width:88px; height:88px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ob *, .ob-card{animation:none !important;}
+    .ob{transition:opacity .3s ease; clip-path:none;}
+    .ob.closing{clip-path:none;}
+  }
+
+  /* mobile: keep the slide-in sidebar full height with its own padding */
+  @media (max-width:900px){
+    .sidebar{max-height:none; padding:22px;}
+    .sb-help{padding-bottom:12px;}
+  }
+
+  /* Readable controls even when the viewer is in dark mode */
+  :root{color-scheme:light;}
+  button{color:inherit;}
+  input:not([type=range]):not([type=checkbox]):not([type=color]):not([type=file]), select, textarea{color:var(--ink); background-color:var(--surface);}
+  input::placeholder, textarea::placeholder{color:var(--faint); opacity:1;}
+  .sub-plan-btn, .google-btn, .filter-toggle{color:var(--ink);}
+  .form-group input[type=checkbox], .check-row input[type=checkbox]{width:16px; height:16px; padding:0; border-radius:4px; flex:0 0 auto;}
+  .form-group .check-row{flex-direction:row; align-items:center;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="logo" id="logoBtn"><span class="mark">F</span>Fieldstone</button>
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="text" placeholder="Search products, makers, categories…" aria-label="Search products">
+      <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="favToggle" aria-label="Show favorites">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-9.5-8.8C.7 7.4 2.7 4 6.2 4c2 0 3.5 1 4.8 2.6C12.3 5 13.8 4 15.8 4c3.5 0 5.5 3.4 3.7 7.2C19 15.6 12 20 12 20z" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="cart-badge" id="favCount" style="display:none;">0</span>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.6-3.6 4.8-5.5 8-5.5s6.4 1.9 8 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="openCart" aria-label="Open cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 5h2l2.4 12.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <button class="sell-btn" id="sellBtn"><span class="sell-full">List your goods!</span><span class="sell-short">Sell</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <button class="filter-toggle" id="filterToggle">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Filters
+  </button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-mobile-head">
+      <span>Browse and filter</span>
+      <button class="close-btn" id="closeSidebar" aria-label="Close filters">×</button>
+    </div>
+
+    <div class="sb-block" id="prefBlock"></div>
+    <div class="sb-block" id="subBlock"></div>
+
+    <div class="sb-block">
+      <div class="sb-section-title">Quick filters</div>
+      <div class="sb-sub">One tap to narrow things down.</div>
+      <div class="chip-row" id="quickFilters"></div>
+    </div>
+
+    <div class="sb-block">
+      <div class="sb-section-title">Categories</div>
+      <div class="sb-sub">Browse by what you're after.</div>
+      <ul class="cat-list" id="catList"></ul>
+      <button class="show-more" id="catMore" type="button"></button>
+    </div>
+
+    <div class="sb-block">
+      <div class="sb-section-title">Top makers</div>
+      <div class="sb-sub">Shop from a seller you like.</div>
+      <ul class="maker-list" id="makerList"></ul>
+    </div>
+
+    <div class="sb-block">
+      <div class="sb-section-title">Condition</div>
+      <div class="sb-sub">New, used, refurbished, or handmade.</div>
+      <div class="chip-row" id="conditionList"></div>
+    </div>
+
+    <div class="sb-block">
+      <div class="sb-section-title">Item size</div>
+      <div class="sb-sub">Small goods to large pieces.</div>
+      <div class="chip-row" id="sizeList"></div>
+    </div>
+
+    <div class="sb-block">
+      <div class="sb-section-title">Price</div>
+      <div class="sb-sub">Pick a range, or slide a maximum below.</div>
+      <ul class="band-list" id="priceBands"></ul>
+      <div class="price-slider">
+        <input type="range" id="priceRange" min="0" max="100" step="2" value="100" aria-label="Maximum price">
+        <div class="price-labels"><span>$0</span><span id="priceLabel">$100+</span></div>
+      </div>
+    </div>
+
+    <div class="sb-block">
+      <div class="sb-section-title">Minimum rating</div>
+      <div class="sb-sub">Only show items rated at or above this.</div>
+      <div class="rating-stars" id="ratingStars"></div>
+      <div class="rating-label" id="ratingLabel">Any rating</div>
+    </div>
+
+    <div class="sb-block">
+      <div class="sb-section-title">Availability</div>
+      <div class="sb-sub">Hide anything that's sold out.</div>
+      <label class="check-row"><input type="checkbox" id="inStockOnly"> In stock only</label>
+    </div>
+
+    <button class="clear-filters" id="clearFilters">Clear all filters</button>
+
+    <div class="sb-block sb-help">
+      <div class="sb-section-title">Help and info</div>
+      <div class="sb-sub">Everything about how Fieldstone works.</div>
+      <ul class="help-list" id="helpList"></ul>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="breadcrumb" id="breadcrumb" style="display:none;">
+      <button id="crumbHome">All products</button>
+      <span>›</span>
+      <span id="crumbCat"></span>
+    </div>
+
+    <div class="shop-panel" id="shopPanel">
+      <div class="shelf-ribbon" id="shelfRibbon" style="display:none;"></div>
+
+      <div class="content-head">
+        <div id="titleBlock">
+          <h1 id="resultsLabel">All products</h1>
+          <div class="sub" id="resultsCount"></div>
+        </div>
+        <div class="sort-wrap">
+          <select id="sortSelect">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="strip-section foryou-section" id="forYouSection" style="display:none;">
+        <div class="strip-head">
+          <div class="sb-section-title">Picked for you</div>
+          <button id="retakeQuiz">Edit preferences</button>
+        </div>
+        <div class="h-strip" id="forYouStrip"></div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyMsg" style="display:none;">
+        <strong id="emptyTitle">Nothing listed yet</strong>
+        <span id="emptySub">Be the first. List something and it'll show up right here.</span>
+        <br>
+        <button class="empty-cta" id="emptyListBtn">List your goods!</button>
+      </div>
+    </div>
+
+    <div class="strip-section" id="recentSection" style="display:none;">
+      <div class="strip-head"><div class="sb-section-title">Recently viewed</div></div>
+      <div class="h-strip" id="recentStrip"></div>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h2>Your Cart</h2>
+    <button class="close-btn" id="closeCart" aria-label="Close cart">×</button>
+  </div>
+  <div class="ship-progress" id="shipProgress"></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div id="memberNote"></div>
+    <div id="discountSection"></div>
+    <div id="totalsBlock"></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Check out</button>
+  </div>
+</aside>
+
+<div class="modal" id="quickViewModal" role="dialog" aria-label="Product details"></div>
+<div class="modal success-modal" id="successModal" role="dialog" aria-label="Order confirmation"></div>
+<div class="modal form-modal" id="quizModal" role="dialog" aria-label="Preferences quiz"></div>
+<div class="modal form-modal" id="sellerModal" role="dialog" aria-label="List an item"></div>
+<div class="modal form-modal" id="subscribeModal" role="dialog" aria-label="Fieldstone plus membership"></div>
+<div class="modal form-modal" id="teamModal" role="dialog" aria-label="Meet the team"></div>
+<div class="modal form-modal" id="termsModal" role="dialog" aria-label="Terms of policy"></div>
+
+<div class="toast" id="toast"></div>
+
+<div class="mascot-wrap" id="mascotWrap">
+  <div class="mascot-bubble" id="mascotBubble"></div>
+  <button class="mascot-btn" id="mascotBtn" aria-label="Pebble, your shop assistant">
+    <svg id="mascotSvg" width="46" height="46" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="stoneGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#D2C1A3"/>
+          <stop offset="100%" stop-color="#A68A63"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="13" cy="62" rx="7" ry="11" fill="#B09468"/>
+      <g id="armRWrap"><ellipse cx="87" cy="62" rx="7" ry="11" fill="#B09468"/></g>
+      <ellipse cx="50" cy="56" rx="37" ry="31" fill="url(#stoneGrad)"/>
+      <ellipse cx="37" cy="38" rx="11" ry="5" fill="#fff" opacity="0.18"/>
+      <circle cx="29" cy="63" r="6.5" fill="#FF9E8A" opacity="0.55"/>
+      <circle cx="71" cy="63" r="6.5" fill="#FF9E8A" opacity="0.55"/>
+      <g class="eye"><circle cx="37" cy="50" r="7.5" fill="#fff"/><circle id="pupilL" cx="37" cy="50" r="4.2" fill="#12131A"/><circle cx="38.6" cy="48.4" r="1.3" fill="#fff"/></g>
+      <g class="eye"><circle cx="63" cy="50" r="7.5" fill="#fff"/><circle id="pupilR" cx="63" cy="50" r="4.2" fill="#12131A"/><circle cx="64.6" cy="48.4" r="1.3" fill="#fff"/></g>
+      <path id="mascotMouth" d="M38 66 Q50 76 62 66" stroke="#12131A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text id="mascotZzz" x="70" y="26" font-size="17" font-weight="800" fill="#6B6F7B" font-family="Inter, sans-serif">z<tspan font-size="12" dx="2" dy="-8">z</tspan></text>
+    </svg>
+  </button>
+</div>
+
+<div class="ob" id="onboardOverlay" style="display:none;">
+  <div class="ob-bg">
+    <span class="ob-blob b1"></span><span class="ob-blob b2"></span><span class="ob-blob b3"></span>
+    <div class="ob-grid"></div>
+    <div class="ob-spot"></div>
+  </div>
+  <div class="ob-stage">
+    <div class="ob-card" id="obCard">
+      <div class="ob-panel" id="onboardPanel"></div>
+      <div class="ob-dots" id="obDots"></div>
+    </div>
+  </div>
+  <div class="ob-credits" id="obCredits"></div>
+</div>
+
+<script>
+  // Catalog starts empty: everything shown comes from real listings via "List your goods!"
+  const BASE_PRODUCTS = [];
+
+  const CATEGORY_LIST = ["Kitchen","Garden","Bags","Textiles","Food","Tech","Tools","Furniture","Car","Motorcycle","Watches","Jewelry","Clothing","Art","Books","Toys","Sports","Beauty","Pets","Home Decor"];
+  const CATEGORY_ICONS = {
+    All:"🛍️", Kitchen:"🍽️", Garden:"🌱", Bags:"👜", Textiles:"🧶", Food:"🍯",
+    Tech:"💻", Tools:"🛠️", Furniture:"🪑", Car:"🚗", Motorcycle:"🏍️", Watches:"⌚", Jewelry:"💎",
+    Clothing:"👕", Art:"🎨", Books:"📚", Toys:"🧸", Sports:"⚽", Beauty:"💄", Pets:"🐾", "Home Decor":"🕯️"
+  };
+  const CATEGORIES = ["All", ...CATEGORY_LIST];
+  const VEHICLE_CATS = ["Car","Motorcycle"];
+  const VEHICLE_HIGH_VALUE_THRESHOLD = 100000;
+  const VEHICLE_HIGH_VALUE_MIN = 3, VEHICLE_HIGH_VALUE_MAX = 6;
+  const BRAND_MIN_PRICE = 100;
+
+  const FREE_SHIP_THRESHOLD = 75;
+  const SIZE_LIMITS = {Small:300, Medium:125, Large:80};
+  const SUBSCRIPTION_PRICE_THRESHOLD = 60;
+  const SUBSCRIPTION_DISCOUNT = 0.05;
+  const SUB_MONTHLY = 49.99, SUB_YEARLY = 299.99;
+  const SUB_SAVE_PCT = Math.round((1 - SUB_YEARLY / (SUB_MONTHLY * 12)) * 100);
+  const money = (n)=> '$' + n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+  const esc = (s)=> String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const CONDITIONS = ["New","Used","Refurbished","Handmade"];
+  const SIZES = ["Small","Medium","Large"];
+  const CAT_PREVIEW = 8;
+  const PRICE_BANDS = [
+    {key:"u25", label:"Under $25", min:0, max:25},
+    {key:"25-60", label:"$25 to $60", min:25, max:60},
+    {key:"60-500", label:"$60 to $500", min:60, max:500, plus:true},
+    {key:"500-10k", label:"$500 to $10,000", min:500, max:10000, plus:true},
+    {key:"10k", label:"$10,000 and up", min:10000, max:Infinity, plus:true},
+  ];
+
+  // Fieldstone Studio (display names, edit freely)
+  const TEAM = [
+    {name:"Jake Robertson", role:"Head Developer", hue:228, lead:true},
+    {name:"Max Balson", role:"Senior Developer", hue:268},
+    {name:"Priya Nandakumar", role:"Product Designer", hue:330},
+    {name:"Tomás Alvarez", role:"Frontend Engineer", hue:160},
+    {name:"Hana Okamoto", role:"Motion and Brand Designer", hue:18},
+    {name:"Liam Fitzgerald", role:"QA and Security Lead", hue:200},
+    {name:"Amara Osei", role:"Community Manager", hue:44},
+    {name:"Sofia Lindqvist", role:"UX Researcher", hue:292},
+    {name:"Daniel Cho", role:"Data and Analytics", hue:120},
+  ];
+  const initials = (name)=> name.split(' ').map(w=>w.charAt(0)).slice(0,2).join('').toUpperCase();
+  const avatarStyle = (h)=> `background:linear-gradient(135deg, hsl(${h} 82% 62%), hsl(${(h+40)%360} 80% 48%));`;
+
+  const TERMS_HTML = `
+    <p><strong>1. Demo marketplace.</strong> Fieldstone is a demonstration storefront. No real payments, shipments, or accounts are processed.</p>
+    <p><strong>2. Buyer responsibility.</strong> All listings are created by third-party sellers. Fieldstone does not verify, inspect, or guarantee any item, seller, or transaction. If you are scammed, defrauded, or otherwise harmed through a listing or interaction on this site, that is solely between you and the other party. Fieldstone bears no responsibility or liability.</p>
+    <p><strong>3. Fieldstone+ membership.</strong> Plans cost ${money(SUB_MONTHLY)} per month or ${money(SUB_YEARLY)} per year, unlock items over $${SUBSCRIPTION_PRICE_THRESHOLD}, and give ${Math.round(SUBSCRIPTION_DISCOUNT*100)}% off every order. Fees, discounts, and perks are simulated for demonstration purposes only.</p>
+    <p><strong>4. No warranties.</strong> Fieldstone is provided "as is," without warranties of any kind, express or implied.</p>
+    <p><strong>5. Acceptance.</strong> By continuing, you acknowledge you've read and agree to these terms.</p>`;
+
+  const googleG = (size)=> `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.07-1.6-.2-2.3H12v4.4h5.9c-.26 1.4-1.03 2.5-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-1 7.28-2.7l-3.5-2.7c-.98.66-2.25 1.05-3.78 1.05-2.9 0-5.36-1.96-6.24-4.6H2.4v2.8C4.2 20.6 7.8 23 12 23z"/><path fill="#FBBC05" d="M5.76 14.05A6.9 6.9 0 0 1 5.4 12c0-.7.12-1.4.36-2.05V7.15H2.4A11 11 0 0 0 1 12c0 1.8.43 3.5 1.4 4.85z"/><path fill="#EA4335" d="M12 5.9c1.6 0 3 .55 4.1 1.6l3.1-3.1C17.45 2.6 14.96 1.6 12 1.6 7.8 1.6 4.2 4 2.4 7.15l3.36 2.8C6.64 7.86 9.1 5.9 12 5.9z"/></svg>`;
+
+  function nameFromEmail(email){
+    const local = email.split('@')[0].replace(/[0-9_+]+/g,' ').replace(/[.\-]+/g,' ').trim();
+    const parts = local.split(/\s+/).filter(Boolean).slice(0,2);
+    if(!parts.length) return 'Seller';
+    return parts.map(w=>w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  }
+
+  const UNDER30_KEY = "Gifts Under $30";
+  const TAG_OPTIONS = [
+    {key:"Kitchen & Dining", emoji:"🍽️"},
+    {key:"Garden & Outdoor", emoji:"🌱"},
+    {key:"Bags & Carry", emoji:"👜"},
+    {key:"Home Textiles", emoji:"🧶"},
+    {key:"Pantry & Food", emoji:"🍯"},
+    {key:"Handforged Metal", emoji:"🔨"},
+    {key:"Woodwork", emoji:"🪵"},
+    {key:"Ceramics", emoji:"🏺"},
+    {key:"Natural Fibers", emoji:"🌾"},
+    {key:"Tech & Gadgets", emoji:"💻"},
+    {key:"Tools & Hardware", emoji:"🛠️"},
+    {key:"Furniture", emoji:"🪑"},
+    {key:"Vehicles", emoji:"🚗"},
+    {key:"Watches & Jewelry", emoji:"💎"},
+    {key:UNDER30_KEY, emoji:"🎁"},
+  ];
+
+  const DISCOUNTS = {
+    "WELCOME10": {type:"percent", value:10, desc:"10% off your order"},
+    "MAKER5": {type:"flat", value:5, minSubtotal:40, desc:"$5 off orders over $40"},
+    "FREESHIP": {type:"freeship", value:0, desc:"Free shipping, any order size"},
+  };
+
+  const MASCOT_TIPS = [
+    "Hi, I'm Pebble 🪨, your Fieldstone shop assistant. Tap me anytime for a tip!",
+    "Spend $75 or more and shipping's on the house.",
+    "Try code WELCOME10 at checkout for 10% off your order.",
+    "Take the quick quiz in the sidebar and I'll help surface picks made just for you.",
+    "Selling something? Look for \"List your goods!\" up top.",
+    "Tap the heart on any item to save it to your favorites.",
+    "Items over $60 need a Fieldstone+ membership. Plans start at $49.99 a month and members get 5% off everything.",
+    "The star filter in the sidebar helps you find the best-rated goods fast.",
+  ];
+
+  // ---------- persistence ----------
+  function loadState(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      return raw !== null ? JSON.parse(raw) : fallback;
+    }catch(e){ return fallback; }
+  }
+  function saveState(key, value){
+    try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){ /* storage unavailable, fail silently */ }
+  }
+
+  let userListings = loadState('fieldstone_listings', []);
+  let PRODUCTS = [...BASE_PRODUCTS, ...userListings];
+
+  let cart = loadState('fieldstone_cart', {});
+  let favorites = new Set(loadState('fieldstone_favs', []));
+  let recentlyViewed = loadState('fieldstone_recent', []);
+  let prefs = loadState('fieldstone_prefs', []);
+  let appliedDiscount = loadState('fieldstone_discount', null);
+  let sellerEmail = loadState('fieldstone_seller_email', null);
+  let subscribed = loadState('fieldstone_subscribed', false);
+  let subPlan = loadState('fieldstone_sub_plan', null);
+  let pendingCartAction = null;
+  let subSelectedPlan = null;
+
+  let activeCat = "All";
+  let query = "";
+  let maxPrice = 100;
+  let inStockOnly = false;
+  let minRating = 0;
+  let sortBy = "featured";
+  let showFavsOnly = false;
+  let makerFilter = null, conditionFilter = 'All', sizeFilter = 'All', priceBand = null;
+  let onlyMine = false, under60Only = false, topRatedOnly = false, lowStockOnly = false, showAllCats = false;
+
+  const catList = document.getElementById('catList');
+  const grid = document.getElementById('productGrid');
+  const emptyMsg = document.getElementById('emptyMsg');
+  const resultsLabel = document.getElementById('resultsLabel');
+  const resultsCount = document.getElementById('resultsCount');
+  const breadcrumb = document.getElementById('breadcrumb');
+  const crumbCat = document.getElementById('crumbCat');
+  const shopPanel = document.getElementById('shopPanel');
+  const shelfRibbon = document.getElementById('shelfRibbon');
+  const titleBlock = document.getElementById('titleBlock');
+
+  function stockLabel(p){
+    if(p.stock <= 0) return {text:"Out of stock", cls:"out"};
+    if(p.stock <= 4) return {text:`Only ${p.stock} left`, cls:"low"};
+    return {text:"In stock", cls:"ok"};
+  }
+
+  function shade(hex, percent){
+    const num = parseInt(hex.replace('#',''),16);
+    let r = (num>>16) + percent, g = (num>>8 & 0x00FF) + percent, b = (num & 0x0000FF) + percent;
+    r = Math.min(255,Math.max(0,r)); g = Math.min(255,Math.max(0,g)); b = Math.min(255,Math.max(0,b));
+    return '#' + (0x1000000 + r*0x10000 + g*0x100 + b).toString(16).slice(1);
+  }
+
+  function mediaStyleFor(p){
+    if(p.image) return `background-image:url('${p.image}');`;
+    return `background:linear-gradient(135deg, ${p.color}, ${shade(p.color,-18)});`;
+  }
+
+  function isHighValueVehicle(p){
+    return VEHICLE_CATS.includes(p.cat) && p.price > VEHICLE_HIGH_VALUE_THRESHOLD;
+  }
+
+  function renderCategories(){
+    let visible = CATEGORY_LIST;
+    if(!showAllCats){
+      visible = CATEGORY_LIST.slice(0, CAT_PREVIEW);
+      if(activeCat !== 'All' && !visible.includes(activeCat)) visible = [...visible, activeCat];
+    }
+    const rows = ['All', ...visible];
+    catList.innerHTML = rows.map(c=>{
+      const count = c === 'All' ? PRODUCTS.length : PRODUCTS.filter(p=>p.cat===c).length;
+      const icon = CATEGORY_ICONS[c] || '🛍️';
+      return `<li><button class="cat-item ${c===activeCat && !showFavsOnly ?'active':''}" data-cat="${c}">
+        <span class="cat-left"><span class="cat-icon">${icon}</span>${c === 'All' ? 'All categories' : c}</span>
+        <span class="count">${count}</span>
+      </button></li>`;
+    }).join('');
+    catList.querySelectorAll('.cat-item').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        activeCat = btn.dataset.cat;
+        mascotReact('category', activeCat);
+        showFavsOnly = false;
+        renderCategories();
+        renderGrid();
+        updateBreadcrumb();
+        closeSidebar();
+      });
+    });
+    const more = document.getElementById('catMore');
+    const hiddenCount = CATEGORY_LIST.length - CAT_PREVIEW;
+    more.style.display = hiddenCount > 0 ? 'block' : 'none';
+    more.textContent = showAllCats ? 'Show fewer categories' : `Show ${hiddenCount} more categories`;
+    renderSidebarLists();
+  }
+  document.getElementById('catMore').addEventListener('click', ()=>{ showAllCats = !showAllCats; renderCategories(); });
+
+  function applyFilterChange(){
+    renderSidebarLists();
+    renderGrid();
+    updateBreadcrumb();
+  }
+
+  function renderSidebarLists(){
+    // quick filters
+    const quick = [
+      {key:'top',  icon:'⭐', label:'Top rated',   on:topRatedOnly},
+      {key:'u60',  icon:'💸', label:'Under $60',   on:under60Only},
+      {key:'low',  icon:'🔥', label:'Low stock',   on:lowStockOnly},
+      {key:'mine', icon:'🏷️', label:'My listings', on:onlyMine},
+    ];
+    const qf = document.getElementById('quickFilters');
+    qf.innerHTML = quick.map(q=>`<button type="button" class="fchip ${q.on?'active':''}" data-q="${q.key}">${q.icon} ${q.label}</button>`).join('');
+    qf.querySelectorAll('.fchip').forEach(b=> b.addEventListener('click', ()=>{
+      const k = b.dataset.q;
+      if(k==='top') topRatedOnly = !topRatedOnly;
+      if(k==='u60') under60Only = !under60Only;
+      if(k==='low') lowStockOnly = !lowStockOnly;
+      if(k==='mine') onlyMine = !onlyMine;
+      applyFilterChange();
+    }));
+
+    // makers
+    const makerMap = {};
+    PRODUCTS.forEach(p=>{ makerMap[p.maker] = (makerMap[p.maker] || 0) + 1; });
+    const makers = Object.entries(makerMap).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    const ml = document.getElementById('makerList');
+    ml.innerHTML = makers.length
+      ? makers.map(([name,count],i)=>`<li><button type="button" class="maker-item ${makerFilter===name?'active':''}" data-i="${i}"><span class="maker-avatar">${esc(name.charAt(0).toUpperCase())}</span><span class="maker-name">${esc(name)}</span><span class="count">${count}</span></button></li>`).join('')
+      : `<li class="sb-empty">No makers yet. Sellers appear here as soon as they list something.</li>`;
+    ml.querySelectorAll('.maker-item').forEach(b=> b.addEventListener('click', ()=>{
+      const name = makers[parseInt(b.dataset.i)][0];
+      makerFilter = (makerFilter === name) ? null : name;
+      applyFilterChange();
+    }));
+
+    // condition + size chips
+    const chipSet = (el, list, current, getCount, setter)=>{
+      el.innerHTML = ['All', ...list].map(v=>{
+        const c = getCount(v);
+        return `<button type="button" class="fchip ${current===v?'active':''}" data-v="${v}">${v} <small>${c}</small></button>`;
+      }).join('');
+      el.querySelectorAll('.fchip').forEach(b=> b.addEventListener('click', ()=>{ setter(b.dataset.v); applyFilterChange(); }));
+    };
+    chipSet(document.getElementById('conditionList'), CONDITIONS, conditionFilter,
+      v => v==='All' ? PRODUCTS.length : PRODUCTS.filter(p=>(p.condition||'New')===v).length,
+      v => { conditionFilter = v; });
+    chipSet(document.getElementById('sizeList'), SIZES, sizeFilter,
+      v => v==='All' ? PRODUCTS.length : PRODUCTS.filter(p=>p.size===v).length,
+      v => { sizeFilter = v; });
+
+    // price bands
+    const pb = document.getElementById('priceBands');
+    pb.innerHTML = PRICE_BANDS.map(b=>{
+      const c = PRODUCTS.filter(p=>p.price > b.min && p.price <= b.max).length;
+      return `<li><button type="button" class="band-item ${priceBand===b.key?'active':''}" data-k="${b.key}"><span class="band-label">${b.label}</span>${b.plus?'<span class="tagplus">Fieldstone+</span>':''}<span class="count">${c}</span></button></li>`;
+    }).join('');
+    pb.querySelectorAll('.band-item').forEach(b=> b.addEventListener('click', ()=>{
+      priceBand = (priceBand === b.dataset.k) ? null : b.dataset.k;
+      applyFilterChange();
+    }));
+
+    // help list
+    const help = [
+      {icon:'🧭', title:'How Fieldstone works', sub:'Replay the quick intro', fn:()=>{ closeSidebar(); startOnboarding(true); }},
+      {icon:'👥', title:'Meet the team', sub:'The studio behind the market', fn:()=> openTeamModal()},
+      {icon:'✨', title:'Fieldstone+ plans', sub:`From ${money(SUB_MONTHLY)} a month`, fn:()=>{ pendingCartAction = null; renderSubscribeModal('plans'); openOverlayFor(document.getElementById('subscribeModal')); }},
+      {icon:'📜', title:'Terms of policy', sub:'What you agreed to', fn:()=> openTermsModal()},
+    ];
+    const hl = document.getElementById('helpList');
+    hl.innerHTML = help.map((h,i)=>`<li><button type="button" class="help-item" data-i="${i}"><span class="hi-icon">${h.icon}</span><span class="hi-text"><strong>${h.title}</strong><small>${h.sub}</small></span></button></li>`).join('');
+    hl.querySelectorAll('.help-item').forEach(b=> b.addEventListener('click', ()=> help[parseInt(b.dataset.i)].fn()));
+  }
+
+  // team + terms popups
+  function openTeamModal(){
+    const modal = document.getElementById('teamModal');
+    modal.innerHTML = `
+      <button class="modal-close" id="teamClose" aria-label="Close">×</button>
+      <div class="seller-body">
+        <h2>Meet the team</h2>
+        <p class="intro">Fieldstone is designed and built by Fieldstone Studio.</p>
+        <div class="team-list">
+          ${TEAM.map(m=>`<div class="team-row ${m.lead?'lead':''}"><span class="avatar" style="${avatarStyle(m.hue)}">${initials(m.name)}</span><div><strong>${m.name}</strong><small>${m.role}</small></div>${m.lead?'<em>Lead</em>':''}</div>`).join('')}
+        </div>
+        <div class="claude-credit">✦ Built with the help of Claude AI, made by Anthropic.</div>
+      </div>`;
+    document.getElementById('teamClose').addEventListener('click', closeAllModals);
+    openOverlayFor(modal);
+  }
+  function openTermsModal(){
+    const modal = document.getElementById('termsModal');
+    modal.innerHTML = `
+      <button class="modal-close" id="termsClose" aria-label="Close">×</button>
+      <div class="seller-body">
+        <h2>Terms of policy</h2>
+        <p class="intro">The terms you accepted when you arrived.</p>
+        <div class="terms-box">${TERMS_HTML}</div>
+        <button class="modal-add-btn" id="termsDone" style="margin-top:16px;">Close</button>
+      </div>`;
+    document.getElementById('termsClose').addEventListener('click', closeAllModals);
+    document.getElementById('termsDone').addEventListener('click', closeAllModals);
+    openOverlayFor(modal);
+  }
+
+  function renderRatingFilter(){
+    const container = document.getElementById('ratingStars');
+    container.innerHTML = [1,2,3,4,5].map(n=>`<button type="button" class="star-btn ${n<=minRating?'active':''}" data-star="${n}" aria-label="${n} stars and up">★</button>`).join('');
+    container.querySelectorAll('.star-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const n = parseInt(btn.dataset.star);
+        minRating = (minRating === n) ? 0 : n;
+        renderRatingFilter();
+        updateRatingLabel();
+        renderGrid();
+      });
+    });
+  }
+  function updateRatingLabel(){
+    document.getElementById('ratingLabel').textContent = minRating === 0 ? 'Any rating' : `${minRating}+ stars`;
+  }
+
+  function updateBreadcrumb(){
+    if(showFavsOnly){
+      breadcrumb.style.display = 'flex';
+      crumbCat.textContent = 'Favorites';
+    } else if(activeCat !== 'All'){
+      breadcrumb.style.display = 'flex';
+      crumbCat.textContent = activeCat;
+    } else {
+      breadcrumb.style.display = 'none';
+    }
+  }
+
+  function filteredSorted(){
+    const effectiveMax = maxPrice >= 100 ? Infinity : maxPrice;
+    const band = priceBand ? PRICE_BANDS.find(b=>b.key===priceBand) : null;
+    let items = PRODUCTS.filter(p=>{
+      if(showFavsOnly && !favorites.has(p.id)) return false;
+      const matchesCat = showFavsOnly || activeCat === 'All' || p.cat === activeCat;
+      const matchesQuery = !query || (p.name + ' ' + p.maker + ' ' + p.desc + ' ' + p.cat).toLowerCase().includes(query.toLowerCase());
+      const matchesPrice = p.price <= effectiveMax;
+      const matchesBand = !band || (p.price > band.min && p.price <= band.max);
+      const matchesStock = !inStockOnly || p.stock > 0;
+      const matchesRating = p.rating >= minRating;
+      const matchesMaker = !makerFilter || p.maker === makerFilter;
+      const matchesCond = conditionFilter === 'All' || (p.condition || 'New') === conditionFilter;
+      const matchesSize = sizeFilter === 'All' || p.size === sizeFilter;
+      const matchesMine = !onlyMine || p.isUserListing;
+      const matchesUnder60 = !under60Only || p.price <= SUBSCRIPTION_PRICE_THRESHOLD;
+      const matchesTop = !topRatedOnly || p.rating >= 4.5;
+      const matchesLow = !lowStockOnly || (p.stock > 0 && p.stock <= 4);
+      return matchesCat && matchesQuery && matchesPrice && matchesBand && matchesStock && matchesRating &&
+             matchesMaker && matchesCond && matchesSize && matchesMine && matchesUnder60 && matchesTop && matchesLow;
+    });
+    if(sortBy === 'price-asc') items.sort((a,b)=>a.price-b.price);
+    else if(sortBy === 'price-desc') items.sort((a,b)=>b.price-a.price);
+    else if(sortBy === 'name') items.sort((a,b)=>a.name.localeCompare(b.name));
+    return items;
+  }
+
+  function updateShelf(itemCount){
+    if(showFavsOnly){
+      shopPanel.classList.add('boxed');
+      shelfRibbon.style.display = 'flex';
+      shelfRibbon.innerHTML = `<div class="icon">❤️</div><div><h2>Your favorites</h2><p>${itemCount} saved ${itemCount===1?'item':'items'}</p></div>`;
+      titleBlock.style.display = 'none';
+    } else if(activeCat !== 'All'){
+      shopPanel.classList.add('boxed');
+      shelfRibbon.style.display = 'flex';
+      const icon = CATEGORY_ICONS[activeCat] || '🛍️';
+      shelfRibbon.innerHTML = `<div class="icon">${icon}</div><div><h2>${activeCat}</h2><p>${itemCount} ${itemCount===1?'item':'items'} from independent makers</p></div>`;
+      titleBlock.style.display = 'none';
+    } else {
+      shopPanel.classList.remove('boxed');
+      shelfRibbon.style.display = 'none';
+      titleBlock.style.display = 'block';
+    }
+  }
+
+  function renderGrid(){
+    const items = filteredSorted();
+    if(showFavsOnly){
+      resultsLabel.textContent = 'Your favorites';
+    } else {
+      resultsLabel.textContent = activeCat === 'All' ? 'All products' : activeCat;
+    }
+    resultsCount.textContent = items.length + (items.length === 1 ? ' item' : ' items') + ' found';
+    updateShelf(items.length);
+
+    const emptyCta = document.getElementById('emptyListBtn');
+
+    if(items.length === 0){
+      grid.style.display = 'none';
+      emptyMsg.style.display = 'block';
+      if(PRODUCTS.length === 0){
+        document.getElementById('emptyTitle').textContent = "Nothing listed yet";
+        document.getElementById('emptySub').textContent = "Be the first. List something and it'll show up right here.";
+        emptyCta.style.display = 'inline-block';
+      } else if(showFavsOnly){
+        document.getElementById('emptyTitle').textContent = "No favorites yet";
+        document.getElementById('emptySub').textContent = "Tap the heart on any product to save it here.";
+        emptyCta.style.display = 'none';
+      } else if(query){
+        document.getElementById('emptyTitle').textContent = `No results for "${query}"`;
+        document.getElementById('emptySub').textContent = "Try a different search term or clear your filters.";
+        emptyCta.style.display = 'none';
+      } else {
+        document.getElementById('emptyTitle').textContent = "No products match your filters";
+        document.getElementById('emptySub').textContent = "Try clearing a filter or searching a different term.";
+        emptyCta.style.display = 'none';
+      }
+      renderRecent();
+      renderForYou();
+      return;
+    }
+    grid.style.display = 'grid';
+    emptyMsg.style.display = 'none';
+
+    grid.innerHTML = items.map((p, idx) => {
+      const sl = stockLabel(p);
+      const delay = Math.min(idx * 35, 280);
+      const locked = p.price > SUBSCRIPTION_PRICE_THRESHOLD && !subscribed;
+      return `
+      <article class="card" data-open="${p.id}" style="animation-delay:${delay}ms;">
+        <div class="card-media">
+          <div class="swatch" style="${mediaStyleFor(p)}"></div>
+          <div class="badge-stack">
+            ${p.isUserListing ? `<span class="badge mine">Your listing</span>` : ''}
+            ${locked ? `<span class="badge locked">Fieldstone+</span>` : ''}
+            ${p.condition && p.condition !== 'New' ? `<span class="badge cond">${p.condition}</span>` : ''}
+            ${sl.cls !== 'ok' ? `<span class="badge ${sl.cls}">${sl.text}</span>` : ''}
+          </div>
+          <button class="fav-btn ${favorites.has(p.id)?'active':''}" data-fav="${p.id}" aria-label="Save to favorites">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="${favorites.has(p.id)?'currentColor':'none'}"><path d="M12 20s-7-4.4-9.5-8.8C.7 7.4 2.7 4 6.2 4c2 0 3.5 1 4.8 2.6C12.3 5 13.8 4 15.8 4c3.5 0 5.5 3.4 3.7 7.2C19 15.6 12 20 12 20z" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <button class="quick-add" data-id="${p.id}">${p.stock <= 0 ? 'Out of stock' : (locked ? '🔒 Unlock to add' : '+ Quick Add')}</button>
+        </div>
+        <div class="card-body">
+          <div class="maker">${p.maker}</div>
+          <h3>${p.name}</h3>
+          <div class="desc">${p.desc.split('. ')[0]}.</div>
+          ${p.isUserListing ? `<button class="move-link" data-move="${p.id}">Wrong category? Change it</button>` : ''}
+          <div class="card-foot">
+            <span class="price">$${p.price.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</span>
+            <span class="rating">★ ${p.rating} <span style="color:var(--faint); font-weight:500;">(${p.reviews})</span></span>
+          </div>
+        </div>
+      </article>
+    `}).join('');
+
+    grid.querySelectorAll('.card').forEach(card=>{
+      card.addEventListener('click', (e)=>{
+        if(e.target.closest('.quick-add') || e.target.closest('.fav-btn') || e.target.closest('.move-link')) return;
+        openQuickView(parseInt(card.dataset.open));
+      });
+    });
+    grid.querySelectorAll('.quick-add').forEach(btn=>{
+      const id = parseInt(btn.dataset.id);
+      const prod = PRODUCTS.find(p=>p.id===id);
+      if(prod.stock <= 0){ btn.disabled = true; return; }
+      btn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        const added = addToCart(id, 1);
+        if(added){
+          btn.textContent = "✓ Added";
+          btn.classList.add('added');
+          setTimeout(()=>{
+            btn.textContent = prod.price > SUBSCRIPTION_PRICE_THRESHOLD && !subscribed ? '🔒 Unlock to add' : '+ Quick Add';
+            btn.classList.remove('added');
+          }, 900);
+        }
+      });
+    });
+    grid.querySelectorAll('.move-link').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{ e.stopPropagation(); openQuickView(parseInt(btn.dataset.move), true); });
+    });
+    grid.querySelectorAll('.fav-btn').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        toggleFavorite(parseInt(btn.dataset.fav));
+      });
+    });
+
+    renderRecent();
+    renderForYou();
+  }
+
+  document.getElementById('emptyListBtn').addEventListener('click', openSeller);
+
+  // ---------- preferences quiz ----------
+  let tempPrefs = new Set(prefs);
+
+  function getPreferenceMatches(){
+    if(prefs.length===0) return [];
+    return PRODUCTS.map(p=>{
+      let score = 0;
+      prefs.forEach(t=>{
+        if(t === UNDER30_KEY){ if(p.price < 30) score++; }
+        else if((p.tags||[]).includes(t)) score++;
+      });
+      return {p, score};
+    }).filter(x=>x.score>0).sort((a,b)=> b.score-a.score || b.p.rating-a.p.rating).map(x=>x.p);
+  }
+
+  function renderForYou(){
+    const section = document.getElementById('forYouSection');
+    const strip = document.getElementById('forYouStrip');
+    const matches = getPreferenceMatches().slice(0,8);
+    if(prefs.length===0 || matches.length===0){ section.style.display='none'; return; }
+    section.style.display='block';
+    strip.innerHTML = matches.map(p=>`
+      <div class="strip-card" data-open="${p.id}">
+        <div class="swatch" style="${mediaStyleFor(p)}"></div>
+        <div class="sc-body">
+          <h4>${p.name}</h4>
+          <span class="price">$${p.price.toLocaleString()}</span>
+        </div>
+      </div>
+    `).join('');
+    strip.querySelectorAll('.strip-card').forEach(c=> c.addEventListener('click', ()=> openQuickView(parseInt(c.dataset.open))));
+  }
+
+  function renderPrefBlock(){
+    const block = document.getElementById('prefBlock');
+    if(prefs.length === 0){
+      block.innerHTML = `
+        <div class="pref-card">
+          <h4>🎯 What are you into?</h4>
+          <p>Take a 30-second quiz and we'll surface picks made for you.</p>
+          <button class="take-quiz-btn" id="takeQuizBtn">Take the quiz</button>
+        </div>
+      `;
+      document.getElementById('takeQuizBtn').addEventListener('click', openQuiz);
+    } else {
+      block.innerHTML = `
+        <div class="pref-card">
+          <h4>🎯 Picked for you</h4>
+          <div class="pref-chips">${prefs.map(p=>`<span class="pref-chip-mini">${p}</span>`).join('')}</div>
+          <div class="pref-edit-row">
+            <button id="editPrefsBtn">Edit</button>
+            <button id="clearPrefsBtn">Clear</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('editPrefsBtn').addEventListener('click', openQuiz);
+      document.getElementById('clearPrefsBtn').addEventListener('click', ()=>{
+        prefs = [];
+        saveState('fieldstone_prefs', prefs);
+        renderPrefBlock();
+        renderGrid();
+      });
+    }
+  }
+
+  function openQuiz(){
+    tempPrefs = new Set(prefs);
+    renderQuizModal();
+    openOverlayFor(document.getElementById('quizModal'));
+  }
+
+  function renderQuizModal(){
+    const modal = document.getElementById('quizModal');
+    modal.innerHTML = `
+      <button class="modal-close" id="quizClose" aria-label="Close">×</button>
+      <div class="quiz-body">
+        <h2>What do you like to see in Fieldstone?</h2>
+        <p class="quiz-sub">Pick a few things you're into and we'll surface picks that match, right on the shop page.</p>
+        <div class="tag-grid" id="tagGrid">
+          ${TAG_OPTIONS.map(t=>`<button type="button" class="tag-chip ${tempPrefs.has(t.key)?'active':''}" data-tag="${t.key}">${t.emoji} ${t.key}</button>`).join('')}
+        </div>
+        <div class="quiz-actions">
+          <button class="modal-add-btn" id="quizConfirm" style="flex:0 0 auto; padding:12px 22px;">Show me picks</button>
+          <button class="quiz-skip" id="quizSkip">Skip for now</button>
+        </div>
+      </div>
+    `;
+    modal.querySelectorAll('.tag-chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        const tag = chip.dataset.tag;
+        if(tempPrefs.has(tag)) tempPrefs.delete(tag); else tempPrefs.add(tag);
+        chip.classList.toggle('active');
+      });
+    });
+    document.getElementById('quizClose').addEventListener('click', closeAllModals);
+    document.getElementById('quizSkip').addEventListener('click', closeAllModals);
+    document.getElementById('quizConfirm').addEventListener('click', ()=>{
+      prefs = Array.from(tempPrefs);
+      saveState('fieldstone_prefs', prefs);
+      closeAllModals();
+      renderPrefBlock();
+      renderGrid();
+      if(prefs.length>0) showToast("Picks made for you are ready below");
+    });
+  }
+  document.getElementById('retakeQuiz').addEventListener('click', openQuiz);
+
+  // ---------- Fieldstone+ subscription ----------
+  function subPlanLabel(plan){
+    return plan === 'yearly' ? `${money(SUB_YEARLY)}/year` : `${money(SUB_MONTHLY)}/month`;
+  }
+  const subPct = ()=> Math.round(SUBSCRIPTION_DISCOUNT * 100);
+
+  function renderSubBlock(){
+    const block = document.getElementById('subBlock');
+    if(subscribed){
+      const yearly = subPlan === 'yearly';
+      block.innerHTML = `
+        <div class="pref-card member">
+          <h4>✓ Fieldstone+ member</h4>
+          <div class="price-tag"><strong>${money(yearly ? SUB_YEARLY : SUB_MONTHLY)}</strong><span>/${yearly ? 'year' : 'month'}</span></div>
+          <p>${subPct()}% off every order, items over $${SUBSCRIPTION_PRICE_THRESHOLD} unlocked, and free member codes.</p>
+          <div class="pref-edit-row"><button id="cancelSubBtn" style="color:var(--coral);">Cancel membership</button></div>
+        </div>
+      `;
+      document.getElementById('cancelSubBtn').addEventListener('click', ()=>{
+        subscribed = false; subPlan = null;
+        saveState('fieldstone_subscribed', false);
+        saveState('fieldstone_sub_plan', null);
+        renderSubBlock();
+        renderGrid();
+        updateCartUI();
+        showToast("Fieldstone+ membership canceled");
+      });
+    } else {
+      block.innerHTML = `
+        <div class="pref-card sub-card">
+          <h4>🔒 Fieldstone+</h4>
+          <div class="price-tag"><span class="from">from</span><strong>${money(SUB_MONTHLY)}</strong><span>/month</span></div>
+          <div class="price-alt">or ${money(SUB_YEARLY)}/year, save ${SUB_SAVE_PCT}%</div>
+          <p>Required to buy items over $${SUBSCRIPTION_PRICE_THRESHOLD}. Members get ${subPct()}% off every order and free bonus codes.</p>
+          <button class="take-quiz-btn" id="viewSubBtn">See plans</button>
+        </div>
+      `;
+      document.getElementById('viewSubBtn').addEventListener('click', ()=>{
+        pendingCartAction = null;
+        renderSubscribeModal('plans');
+        openOverlayFor(document.getElementById('subscribeModal'));
+      });
+    }
+  }
+
+  function openSubscribeModal(id, qty){
+    pendingCartAction = {id, qty};
+    renderSubscribeModal('plans');
+    openOverlayFor(document.getElementById('subscribeModal'));
+  }
+
+  function renderSubscribeModal(step){
+    const modal = document.getElementById('subscribeModal');
+
+    if(step === 'plans'){
+      modal.innerHTML = `
+        <button class="modal-close modal-close-light" id="subClose" aria-label="Close">×</button>
+        <div class="sub-hero">
+          <span class="orb o1"></span><span class="orb o2"></span>
+          <div class="sub-lock">🔒</div>
+          <h2>Fieldstone+ required</h2>
+          <p>Items over $${SUBSCRIPTION_PRICE_THRESHOLD} are reserved for members. Pick a plan to unlock this item and save on every order.</p>
+        </div>
+        <div class="sub-body">
+          <div class="sub-plans">
+            <button class="sub-plan-btn" id="subMonthly">
+              <div class="sub-plan-name">Monthly</div>
+              <div class="sub-plan-price">${money(SUB_MONTHLY)}<span>/month</span></div>
+              <div class="sub-plan-note">Billed every month. Cancel anytime.</div>
+            </button>
+            <button class="sub-plan-btn best" id="subYearly">
+              <div class="sub-plan-name">Yearly <span class="sub-badge">Save ${SUB_SAVE_PCT}%</span></div>
+              <div class="sub-plan-price">${money(SUB_YEARLY)}<span>/year</span></div>
+              <div class="sub-plan-note"><s>${money(SUB_MONTHLY * 12)}</s> · about ${money(SUB_YEARLY / 12)} a month</div>
+            </button>
+          </div>
+          <div class="sub-perks">
+            <div>✓ Unlock items over $${SUBSCRIPTION_PRICE_THRESHOLD}</div>
+            <div>✓ ${subPct()}% off every order</div>
+            <div>✓ Member-only discount codes, free to use</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('subClose').addEventListener('click', closeAllModals);
+      document.getElementById('subMonthly').addEventListener('click', ()=>{ subSelectedPlan = 'monthly'; renderSubscribeModal('confirm'); });
+      document.getElementById('subYearly').addEventListener('click', ()=>{ subSelectedPlan = 'yearly'; renderSubscribeModal('confirm'); });
+
+    } else if(step === 'confirm'){
+      modal.innerHTML = `
+        <button class="modal-close" id="subClose" aria-label="Close">×</button>
+        <div class="seller-body">
+          <h2>Are you sure?</h2>
+          <p class="intro">You're about to start Fieldstone+ at <strong>${subPlanLabel(subSelectedPlan)}</strong>. You'll unlock items over $${SUBSCRIPTION_PRICE_THRESHOLD} and get ${subPct()}% off every order until you cancel.</p>
+          <div class="quiz-actions">
+            <button class="modal-add-btn" id="subConfirmYes" style="flex:0 0 auto; padding:12px 22px;">Yes, continue</button>
+            <button class="quiz-skip" id="subConfirmBack">Go back</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('subClose').addEventListener('click', closeAllModals);
+      document.getElementById('subConfirmBack').addEventListener('click', ()=> renderSubscribeModal('plans'));
+      document.getElementById('subConfirmYes').addEventListener('click', ()=> renderSubscribeModal('terms'));
+
+    } else if(step === 'terms'){
+      modal.innerHTML = `
+        <button class="modal-close" id="subClose" aria-label="Close">×</button>
+        <div class="seller-body">
+          <h2>Fieldstone+ terms</h2>
+          <div class="terms-box">
+            <p>By subscribing you agree to be billed <strong>${subPlanLabel(subSelectedPlan)}</strong> until you cancel from the sidebar.</p>
+            <p><strong>Buyer responsibility.</strong> Fieldstone+ unlocks the ability to purchase higher-value listings. Fieldstone does not verify sellers or items. If you are scammed, defrauded, or otherwise harmed through a transaction on this site, that is entirely between you and the other party. Fieldstone bears no responsibility or liability.</p>
+            <p>This membership is simulated for demo purposes. No real payment is processed.</p>
+          </div>
+          <label class="check-row" style="padding:0; margin:14px 0;">
+            <input type="checkbox" id="subTermsCheck"> I have read and agree to these terms
+          </label>
+          <button class="modal-add-btn" id="subTermsAgree" disabled>Agree and subscribe</button>
+        </div>
+      `;
+      document.getElementById('subClose').addEventListener('click', closeAllModals);
+      const cb = document.getElementById('subTermsCheck');
+      const agreeBtn = document.getElementById('subTermsAgree');
+      cb.addEventListener('change', ()=>{ agreeBtn.disabled = !cb.checked; });
+      agreeBtn.addEventListener('click', ()=> activateSubscription(subSelectedPlan));
+    }
+  }
+
+  function activateSubscription(plan){
+    subscribed = true;
+    subPlan = plan;
+    saveState('fieldstone_subscribed', true);
+    saveState('fieldstone_sub_plan', plan);
+    subSelectedPlan = null;
+    closeAllModals();
+    renderSubBlock();
+    renderGrid();
+    updateCartUI();
+    showToast(`Fieldstone+ activated: ${subPlanLabel(plan)}`);
+    mascotReact('sub');
+    if(pendingCartAction){
+      addToCart(pendingCartAction.id, pendingCartAction.qty, true);
+      pendingCartAction = null;
+    }
+  }
+
+  // ---------- favorites ----------
+  function toggleFavorite(id){
+    if(favorites.has(id)) favorites.delete(id);
+    else { favorites.add(id); mascotReact('fav'); }
+    saveState('fieldstone_favs', Array.from(favorites));
+    updateFavUI();
+    renderGrid();
+    refreshOpenModal(id);
+  }
+  function updateFavUI(){
+    const count = favorites.size;
+    const favCountEl = document.getElementById('favCount');
+    const favToggleBtn = document.getElementById('favToggle');
+    if(count > 0){ favCountEl.style.display='flex'; favCountEl.textContent = count; }
+    else favCountEl.style.display = 'none';
+    favToggleBtn.classList.toggle('fav-active', showFavsOnly);
+  }
+  document.getElementById('favToggle').addEventListener('click', ()=>{
+    showFavsOnly = !showFavsOnly;
+    updateFavUI();
+    renderCategories();
+    renderGrid();
+    updateBreadcrumb();
+  });
+
+  // ---------- recently viewed ----------
+  function pushRecent(id){
+    recentlyViewed = [id, ...recentlyViewed.filter(x=>x!==id)].slice(0,8);
+    saveState('fieldstone_recent', recentlyViewed);
+  }
+  function renderRecent(){
+    const section = document.getElementById('recentSection');
+    const strip = document.getElementById('recentStrip');
+    const items = recentlyViewed.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
+    if(items.length === 0){ section.style.display = 'none'; return; }
+    section.style.display = 'block';
+    strip.innerHTML = items.map(p=>`
+      <div class="strip-card" data-open="${p.id}">
+        <div class="swatch" style="${mediaStyleFor(p)}"></div>
+        <div class="sc-body">
+          <h4>${p.name}</h4>
+          <span class="price">$${p.price.toLocaleString()}</span>
+        </div>
+      </div>
+    `).join('');
+    strip.querySelectorAll('.strip-card').forEach(c=>{
+      c.addEventListener('click', ()=> openQuickView(parseInt(c.dataset.open)));
+    });
+  }
+
+  // ---------- cart ----------
+  function addToCart(id, qty, bypassGate){
+    const prod = PRODUCTS.find(p=>p.id===id);
+    if(!prod) return false;
+    if(!bypassGate && prod.price > SUBSCRIPTION_PRICE_THRESHOLD && !subscribed){
+      openSubscribeModal(id, qty);
+      return false;
+    }
+    const current = cart[id] || 0;
+    const next = Math.min(current + qty, prod.stock);
+    cart[id] = next;
+    saveState('fieldstone_cart', cart);
+    updateCartUI();
+    showToast(`${prod.name} added to cart`);
+    mascotReact('cart');
+    return true;
+  }
+  function changeQty(id, delta){
+    const prod = PRODUCTS.find(p=>p.id===parseInt(id));
+    let next = (cart[id] || 0) + delta;
+    next = Math.min(next, prod.stock);
+    if(next <= 0) delete cart[id];
+    else cart[id] = next;
+    saveState('fieldstone_cart', cart);
+    updateCartUI();
+  }
+  function removeItem(id){
+    delete cart[id];
+    saveState('fieldstone_cart', cart);
+    updateCartUI();
+  }
+
+  function cartTotal(){
+    return Object.entries(cart).reduce((sum,[id,qty])=>{
+      const p = PRODUCTS.find(pr=>pr.id === parseInt(id));
+      return p ? sum + p.price*qty : sum;
+    },0);
+  }
+
+  function computeTotals(){
+    const subtotal = cartTotal();
+    let codeDiscount = 0;
+    let freeshipForced = false;
+    if(appliedDiscount && DISCOUNTS[appliedDiscount]){
+      const d = DISCOUNTS[appliedDiscount];
+      if(d.type === 'percent') codeDiscount = subtotal * d.value / 100;
+      else if(d.type === 'flat') codeDiscount = Math.min(d.value, subtotal);
+      else if(d.type === 'freeship') freeshipForced = true;
+    }
+    const memberDiscount = subscribed ? subtotal * SUBSCRIPTION_DISCOUNT : 0;
+    const discountAmount = Math.min(codeDiscount + memberDiscount, subtotal);
+    const total = Math.max(0, subtotal - discountAmount);
+    return {subtotal, codeDiscount, memberDiscount, discountAmount, total, freeshipForced};
+  }
+
+  function applyDiscountCode(rawCode){
+    const code = (rawCode || '').trim().toUpperCase();
+    const errEl = document.getElementById('discountError');
+    if(!code) return;
+    const d = DISCOUNTS[code];
+    if(!d){
+      if(errEl){ errEl.textContent = "That code isn't valid."; errEl.style.display = 'block'; }
+      return;
+    }
+    const subtotal = cartTotal();
+    if(d.minSubtotal && subtotal < d.minSubtotal){
+      if(errEl){ errEl.textContent = `Add $${(d.minSubtotal - subtotal).toFixed(2)} more to use this code.`; errEl.style.display = 'block'; }
+      return;
+    }
+    appliedDiscount = code;
+    saveState('fieldstone_discount', appliedDiscount);
+    updateCartUI();
+    showToast(`Code ${code} applied: ${d.desc}`);
+  }
+  function removeDiscount(){
+    appliedDiscount = null;
+    saveState('fieldstone_discount', null);
+    updateCartUI();
+  }
+
+  function updateCartUI(){
+    const count = Object.values(cart).reduce((a,b)=>a+b,0);
+    document.getElementById('cartCount').textContent = count;
+
+    const drawerItems = document.getElementById('drawerItems');
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    if(ids.length === 0){
+      drawerItems.innerHTML = `<div class="drawer-empty">Your cart is empty.</div>`;
+    } else {
+      drawerItems.innerHTML = ids.map(id=>{
+        const p = PRODUCTS.find(pr=>pr.id === parseInt(id));
+        const qty = cart[id];
+        return `
+          <div class="drawer-item">
+            <div class="swatch" style="${mediaStyleFor(p)}"></div>
+            <div class="di-info">
+              <div class="maker">${p.maker}</div>
+              <h4 data-open="${id}">${p.name}</h4>
+              <div class="qty-row">
+                <button data-id="${id}" data-delta="-1" aria-label="Decrease quantity">−</button>
+                <span>${qty}</span>
+                <button data-id="${id}" data-delta="1" aria-label="Increase quantity" ${qty>=p.stock?'disabled style="opacity:.4;cursor:not-allowed;"':''}>+</button>
+              </div>
+              <button class="remove-link" data-remove="${id}">Remove</button>
+            </div>
+            <div class="di-price">$${(p.price*qty).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</div>
+          </div>
+        `;
+      }).join('');
+      drawerItems.querySelectorAll('[data-delta]').forEach(b=>{
+        b.addEventListener('click', ()=> changeQty(b.dataset.id, parseInt(b.dataset.delta)));
+      });
+      drawerItems.querySelectorAll('[data-remove]').forEach(b=>{
+        b.addEventListener('click', ()=> removeItem(b.dataset.remove));
+      });
+      drawerItems.querySelectorAll('.di-info h4').forEach(h=>{
+        h.addEventListener('click', ()=>{ closeDrawer(); openQuickView(parseInt(h.dataset.open)); });
+      });
+    }
+
+    const {subtotal, codeDiscount, memberDiscount, total, freeshipForced} = computeTotals();
+
+    const memberNoteEl = document.getElementById('memberNote');
+    memberNoteEl.innerHTML = subscribed ? `<div class="member-note">✓ Fieldstone+ member: 5% off is already applied below.</div>` : '';
+
+    const discountSection = document.getElementById('discountSection');
+    if(appliedDiscount && DISCOUNTS[appliedDiscount]){
+      discountSection.innerHTML = `
+        <div class="discount-applied">
+          <span>✓ ${appliedDiscount} applied: ${DISCOUNTS[appliedDiscount].desc}</span>
+          <button id="removeDiscountBtn">Remove</button>
+        </div>
+      `;
+      document.getElementById('removeDiscountBtn').addEventListener('click', removeDiscount);
+    } else {
+      discountSection.innerHTML = `
+        <div class="discount-row">
+          <input type="text" id="discountInput" placeholder="Discount code">
+          <button id="discountApplyBtn">Apply</button>
+        </div>
+        <div class="discount-error" id="discountError" style="display:none;"></div>
+      `;
+      const applyBtn = document.getElementById('discountApplyBtn');
+      const input = document.getElementById('discountInput');
+      applyBtn.addEventListener('click', ()=> applyDiscountCode(input.value));
+      input.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter'){ e.preventDefault(); applyDiscountCode(input.value); }
+      });
+    }
+
+    const totalsBlock = document.getElementById('totalsBlock');
+    let rows = `<div class="total-row"><span>Subtotal</span><span>$${subtotal.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</span></div>`;
+    if(codeDiscount > 0){
+      rows += `<div class="total-row discount"><span>Discount</span><span>$${codeDiscount.toFixed(2)} off</span></div>`;
+    }
+    if(memberDiscount > 0){
+      rows += `<div class="total-row discount"><span>Fieldstone+ (5%)</span><span>$${memberDiscount.toFixed(2)} off</span></div>`;
+    }
+    rows += `<div class="total-row grand"><span>Total</span><span>$${total.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</span></div>`;
+    rows += `<div class="total-sub">Shipping and taxes calculated at checkout.</div>`;
+    totalsBlock.innerHTML = rows;
+
+    document.getElementById('checkoutBtn').disabled = ids.length === 0;
+
+    const shipEl = document.getElementById('shipProgress');
+    if(ids.length === 0){
+      shipEl.innerHTML = '';
+    } else if(freeshipForced || subtotal >= FREE_SHIP_THRESHOLD){
+      shipEl.innerHTML = `
+        <div class="msg"><strong>✓ Free shipping${freeshipForced ? ' from your code' : ''}!</strong></div>
+        <div class="ship-bar"><div class="ship-bar-fill" style="width:100%;"></div></div>
+      `;
+    } else {
+      const remaining = (FREE_SHIP_THRESHOLD - subtotal).toFixed(2);
+      const pct = Math.min(100, (subtotal/FREE_SHIP_THRESHOLD)*100);
+      shipEl.innerHTML = `
+        <div class="msg">Add <strong style="color:var(--accent);">$${remaining}</strong> more for free shipping</div>
+        <div class="ship-bar"><div class="ship-bar-fill" style="width:${pct}%;"></div></div>
+      `;
+    }
+  }
+
+  document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+    if(Object.keys(cart).length === 0) return;
+    const orderNum = 'FS-' + Math.floor(100000 + Math.random()*899999);
+    const {total} = computeTotals();
+    closeDrawer();
+    showSuccessModal(orderNum, total);
+    mascotReact('checkout');
+    cart = {};
+    saveState('fieldstone_cart', cart);
+    appliedDiscount = null;
+    saveState('fieldstone_discount', null);
+    updateCartUI();
+  });
+
+  function showSuccessModal(orderNum, total){
+    const modal = document.getElementById('successModal');
+    modal.innerHTML = `
+      <button class="modal-close" id="successClose" aria-label="Close">×</button>
+      <div class="modal-body">
+        <div class="success-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2>Order confirmed</h2>
+        <div class="order-num">Order ${orderNum} · $${total.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</div>
+        <p>Thanks for shopping small. A confirmation with tracking details would normally land in your inbox shortly. This is a demo store, so nothing was actually charged or shipped.</p>
+        <button class="modal-add-btn" id="successContinue">Continue shopping</button>
+      </div>
+    `;
+    openOverlayFor(modal);
+    document.getElementById('successClose').addEventListener('click', closeAllModals);
+    document.getElementById('successContinue').addEventListener('click', closeAllModals);
+  }
+
+  // ---------- quick view modal ----------
+  let currentModalId = null;
+  let modalQty = 1;
+  let currentGalleryViews = [];
+  let modalGalleryIndex = 0;
+
+  function galleryViews(color){
+    return [
+      `linear-gradient(135deg, ${color}, ${shade(color,-18)})`,
+      `linear-gradient(135deg, ${shade(color,22)}, ${color})`,
+      `linear-gradient(135deg, ${shade(color,-38)}, ${shade(color,-12)})`,
+      `linear-gradient(150deg, ${color}, ${shade(color,38)})`,
+    ];
+  }
+
+  let pendingOpenMove = false;
+  function openQuickView(id, openMove){
+    pendingOpenMove = !!openMove;
+    currentModalId = id;
+    modalQty = 1;
+    modalGalleryIndex = 0;
+    pushRecent(id);
+    renderQuickView();
+    openOverlayFor(document.getElementById('quickViewModal'));
+  }
+  function refreshOpenModal(id){
+    if(currentModalId === id) renderQuickView();
+  }
+  function renderQuickView(){
+    const p = PRODUCTS.find(pr=>pr.id===currentModalId);
+    if(!p) return;
+    const modal = document.getElementById('quickViewModal');
+    const sl = stockLabel(p);
+    modalQty = Math.min(modalQty, Math.max(p.stock,1));
+    const hasImage = !!p.image;
+    currentGalleryViews = hasImage ? [] : galleryViews(p.color);
+    const mediaBg = hasImage ? `background-image:url('${p.image}');` : `background:${currentGalleryViews[modalGalleryIndex]};`;
+    const highValueVehicle = isHighValueVehicle(p);
+    const stockLimit = highValueVehicle ? VEHICLE_HIGH_VALUE_MAX : (SIZE_LIMITS[p.size] || 125);
+    const stockHintText = highValueVehicle
+      ? `Vehicles over $${VEHICLE_HIGH_VALUE_THRESHOLD.toLocaleString()} are limited to ${VEHICLE_HIGH_VALUE_MIN} to ${VEHICLE_HIGH_VALUE_MAX} in stock.`
+      : `Max ${stockLimit} in stock for ${p.size ? p.size.toLowerCase() : 'this'} items.`;
+    const locked = p.price > SUBSCRIPTION_PRICE_THRESHOLD && !subscribed;
+    modal.innerHTML = `
+      <button class="modal-close" id="qvClose" aria-label="Close">×</button>
+      <div class="modal-grid">
+        <div class="modal-media-wrap">
+          <div class="modal-media" id="qvMainImage" style="${mediaBg}"></div>
+          ${!hasImage ? `
+            <div class="gallery-thumbs" id="qvThumbs">
+              ${currentGalleryViews.map((v,i)=>`<button type="button" class="thumb ${i===modalGalleryIndex?'active':''}" data-idx="${i}" style="background:${v};" aria-label="View ${i+1}"></button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+        <div class="modal-body">
+          <div class="maker">${p.maker}</div>
+          <h2>${p.name}</h2>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="modal-price">$${p.price.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</span>
+            <span class="modal-rating">★ ${p.rating} · ${p.reviews} reviews</span>
+          </div>
+          <div class="modal-desc">${p.desc}</div>
+          <div class="modal-stock ${sl.cls}">${sl.cls==='ok' ? `✓ ${sl.text}. Ships in 2 to 4 days` : sl.text}</div>
+          ${locked ? `<div class="lock-note">🔒 Fieldstone+ membership required to buy this item. Plans start at ${money(SUB_MONTHLY)}/month.</div>` : ''}
+          ${p.isUserListing ? `
+            <div class="mine-note">
+              <div class="mine-note-top">
+                <span>This is your listing${p.size ? ` · ${p.size} item` : ''}</span>
+                <div class="mine-note-actions">
+                  <button class="move-btn" id="qvMoveCat">Change category</button>
+                  <button class="remove-btn" id="qvRemove">Remove</button>
+                </div>
+              </div>
+              <div class="mine-move-row" id="qvMoveRow">
+                <select id="qvMoveSelect">${CATEGORY_LIST.map(c=>`<option value="${c}" ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select>
+                <button type="button" class="mine-mini-btn update" id="qvMoveConfirm">Move</button>
+              </div>
+              <div class="mine-manage-row">
+                <input type="number" id="qvStockInput" min="0" max="${stockLimit}" value="${p.stock}">
+                <button type="button" class="mine-mini-btn update" id="qvUpdateStock">Update stock</button>
+                <button type="button" class="mine-mini-btn ${p.stock<=0?'restock':'outstock'}" id="qvToggleStock">${p.stock<=0?'Restock':'Mark out of stock'}</button>
+              </div>
+              <div class="mine-manage-hint">${stockHintText}</div>
+            </div>
+          ` : ''}
+          <div class="modal-qty-row">
+            <div class="qty-row">
+              <button id="qvMinus" aria-label="Decrease quantity" ${p.stock<=0?'disabled':''}>−</button>
+              <span id="qvQty">${p.stock>0?modalQty:0}</span>
+              <button id="qvPlus" aria-label="Increase quantity" ${p.stock<=0 || modalQty>=p.stock?'disabled':''}>+</button>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="modal-add-btn" id="qvAdd" ${p.stock<=0?'disabled':''}>${p.stock<=0?'Out of stock':(locked?'🔒 Unlock with Fieldstone+':'Add to cart')}</button>
+            <button class="modal-fav-btn ${favorites.has(p.id)?'active':''}" id="qvFav" aria-label="Save to favorites">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="${favorites.has(p.id)?'currentColor':'none'}"><path d="M12 20s-7-4.4-9.5-8.8C.7 7.4 2.7 4 6.2 4c2 0 3.5 1 4.8 2.6C12.3 5 13.8 4 15.8 4c3.5 0 5.5 3.4 3.7 7.2C19 15.6 12 20 12 20z" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+          </div>
+          <div class="modal-meta">
+            <span>🚚 Free shipping over $${FREE_SHIP_THRESHOLD}</span>
+            <span>↩ 30-day returns</span>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('qvClose').addEventListener('click', closeAllModals);
+    document.getElementById('qvFav').addEventListener('click', ()=> toggleFavorite(p.id));
+    if(p.isUserListing){
+      document.getElementById('qvRemove').addEventListener('click', ()=> removeListing(p.id));
+      if(pendingOpenMove){ document.getElementById('qvMoveRow').style.display = 'flex'; }
+      document.getElementById('qvMoveCat').addEventListener('click', ()=>{
+        const row = document.getElementById('qvMoveRow');
+        row.style.display = row.style.display === 'flex' ? 'none' : 'flex';
+      });
+      document.getElementById('qvMoveConfirm').addEventListener('click', ()=>{
+        const newCat = document.getElementById('qvMoveSelect').value;
+        moveListingCategory(p.id, newCat);
+      });
+      document.getElementById('qvUpdateStock').addEventListener('click', ()=>{
+        const val = parseInt(document.getElementById('qvStockInput').value);
+        updateListingStock(p.id, val);
+      });
+      document.getElementById('qvToggleStock').addEventListener('click', ()=>{
+        if(p.stock <= 0){
+          const restoreQty = clampStock(p, p.lastStock && p.lastStock>0 ? p.lastStock : (highValueVehicle ? VEHICLE_HIGH_VALUE_MIN : Math.min(5, stockLimit)));
+          updateListingStock(p.id, restoreQty);
+        } else {
+          markListingOutOfStock(p.id);
+        }
+      });
+    }
+    if(!hasImage){
+      document.querySelectorAll('#qvThumbs .thumb').forEach(t=>{
+        t.addEventListener('click', ()=> selectGalleryView(parseInt(t.dataset.idx)));
+      });
+    }
+    const minus = document.getElementById('qvMinus');
+    const plus = document.getElementById('qvPlus');
+    const qtySpan = document.getElementById('qvQty');
+    minus.addEventListener('click', ()=>{
+      if(modalQty > 1){ modalQty--; qtySpan.textContent = modalQty; renderQuickViewButtons(p); }
+    });
+    plus.addEventListener('click', ()=>{
+      if(modalQty < p.stock){ modalQty++; qtySpan.textContent = modalQty; renderQuickViewButtons(p); }
+    });
+    document.getElementById('qvAdd').addEventListener('click', ()=>{
+      if(p.stock <= 0) return;
+      const added = addToCart(p.id, modalQty);
+      if(added) closeAllModals();
+    });
+  }
+  function selectGalleryView(idx){
+    modalGalleryIndex = idx;
+    const mainImg = document.getElementById('qvMainImage');
+    if(!mainImg) return;
+    mainImg.style.opacity = 0;
+    setTimeout(()=>{
+      mainImg.style.background = currentGalleryViews[idx];
+      mainImg.style.opacity = 1;
+    }, 150);
+    document.querySelectorAll('#qvThumbs .thumb').forEach((t,i)=> t.classList.toggle('active', i===idx));
+  }
+  function renderQuickViewButtons(p){
+    document.getElementById('qvPlus').disabled = modalQty >= p.stock;
+  }
+
+  // ---------- seller inventory management ----------
+  function clampStock(product, val){
+    if(isNaN(val) || val < 0) val = 0;
+    if(val === 0) return 0;
+    if(isHighValueVehicle(product)){
+      return Math.min(Math.max(val, VEHICLE_HIGH_VALUE_MIN), VEHICLE_HIGH_VALUE_MAX);
+    }
+    const limit = SIZE_LIMITS[product.size] || 125;
+    return Math.min(val, limit);
+  }
+  function syncListingToStorage(product){
+    const uIdx = userListings.findIndex(p=>p.id===product.id);
+    if(uIdx !== -1){ userListings[uIdx] = product; saveState('fieldstone_listings', userListings); }
+  }
+  function updateListingStock(id, val){
+    const idx = PRODUCTS.findIndex(p=>p.id===id);
+    if(idx === -1) return;
+    const clamped = clampStock(PRODUCTS[idx], val);
+    PRODUCTS[idx].stock = clamped;
+    if(clamped > 0) PRODUCTS[idx].lastStock = clamped;
+    syncListingToStorage(PRODUCTS[idx]);
+    refreshOpenModal(id);
+    renderCategories();
+    renderGrid();
+    showToast(clamped > 0 ? `Stock updated to ${clamped}` : "Marked out of stock");
+  }
+  function markListingOutOfStock(id){
+    const idx = PRODUCTS.findIndex(p=>p.id===id);
+    if(idx === -1) return;
+    if(PRODUCTS[idx].stock > 0) PRODUCTS[idx].lastStock = PRODUCTS[idx].stock;
+    PRODUCTS[idx].stock = 0;
+    syncListingToStorage(PRODUCTS[idx]);
+    refreshOpenModal(id);
+    renderCategories();
+    renderGrid();
+    showToast("Marked out of stock");
+  }
+  function moveListingCategory(id, newCat){
+    const idx = PRODUCTS.findIndex(pr=>pr.id===id);
+    if(idx === -1) return;
+    const product = PRODUCTS[idx];
+    if(product.cat === newCat){ showToast(`Already in ${newCat}`); return; }
+    const nowVehicle = VEHICLE_CATS.includes(newCat);
+    if(nowVehicle && (!product.image || product.price <= BRAND_MIN_PRICE)){
+      showToast(`Can't move to ${newCat}. Vehicles need a photo and a price above $${BRAND_MIN_PRICE}.`);
+      return;
+    }
+    product.cat = newCat;
+    if(nowVehicle){
+      product.size = 'Large';
+      product.stock = clampStock(product, product.stock);
+    }
+    syncListingToStorage(product);
+    refreshOpenModal(id);
+    renderCategories();
+    renderGrid();
+    showToast(`Moved to ${newCat}`);
+  }
+
+  // ---------- seller flow ----------
+  let sellerStep = 'connect';
+  let sellerTags = new Set();
+  let pendingImageDataUrl = null;
+
+  function openSeller(){
+    sellerStep = sellerEmail ? 'form' : 'connect';
+    sellerTags = new Set();
+    pendingImageDataUrl = null;
+    renderSellerModal();
+    openOverlayFor(document.getElementById('sellerModal'));
+  }
+
+  function renderSellerModal(){
+    const modal = document.getElementById('sellerModal');
+    if(sellerStep === 'connect'){
+      modal.innerHTML = `
+        <button class="modal-close modal-close-light" id="sellerClose" aria-label="Close">×</button>
+        <div class="connect-hero">
+          <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+          <div class="connect-badge">${googleG(30)}</div>
+          <h2>Sign in to start selling</h2>
+          <p>Connect your Gmail and open your own Fieldstone shelf in seconds.</p>
+        </div>
+        <div class="connect-body" id="connectBody">
+          <ul class="connect-perks">
+            <li><span>📦</span><div><strong>List anything</strong><small>From handmade goods to vehicles and watches</small></div></li>
+            <li><span>📊</span><div><strong>Run your own stock</strong><small>Restock, mark out of stock, or change a category</small></div></li>
+            <li><span>🛡️</span><div><strong>Your email stays put</strong><small>It's only saved in this browser as your seller ID</small></div></li>
+          </ul>
+          <label class="gm-field" id="gmField">
+            <input type="email" id="gmailInput" placeholder=" " autocomplete="email" inputmode="email">
+            <span class="gm-label">Gmail address</span>
+            <span class="gm-status" id="gmStatus"></span>
+          </label>
+          <div class="gm-error" id="gmailError"></div>
+          <button class="google-btn big" id="gmailConnectBtn" type="button">${googleG(20)}<span id="gmBtnText">Continue with Google</span></button>
+          <p class="connect-fine">Demo sign-in only. No real Google account is contacted.</p>
+        </div>
+      `;
+      const input = document.getElementById('gmailInput');
+      const field = document.getElementById('gmField');
+      const status = document.getElementById('gmStatus');
+      const errEl = document.getElementById('gmailError');
+      const btn = document.getElementById('gmailConnectBtn');
+      const isValid = (v)=> /^[^\s@]+@gmail\.com$/i.test(v.trim());
+      let busy = false;
+
+      document.getElementById('sellerClose').addEventListener('click', closeAllModals);
+      input.addEventListener('input', ()=>{
+        const ok = isValid(input.value);
+        field.classList.toggle('valid', ok);
+        field.classList.remove('invalid');
+        status.textContent = ok ? '✓' : '';
+        errEl.textContent = '';
+      });
+      const submit = ()=>{
+        if(busy) return;
+        const v = input.value.trim().toLowerCase();
+        if(!isValid(v)){
+          field.classList.remove('shake'); void field.offsetWidth;
+          field.classList.add('shake','invalid');
+          errEl.textContent = v ? "That doesn't look like a Gmail address. Try name@gmail.com." : "Enter your Gmail address to continue.";
+          input.focus();
+          return;
+        }
+        busy = true;
+        btn.disabled = true; btn.classList.add('loading');
+        document.getElementById('gmBtnText').textContent = 'Connecting to Google…';
+        setTimeout(()=>{
+          const body = document.getElementById('connectBody');
+          if(!body) return;
+          const nm = nameFromEmail(v);
+          body.innerHTML = `
+            <div class="connect-success">
+              <svg class="cs-check" viewBox="0 0 52 52" aria-hidden="true"><circle class="cs-ring" cx="26" cy="26" r="23"/><path class="cs-tick" d="M15 27l8 8 14-16"/></svg>
+              <div class="cs-avatar">${esc(nm.charAt(0).toUpperCase())}</div>
+              <h3>Welcome, ${esc(nm)}</h3>
+              <p>You're connected. Opening your seller form…</p>
+            </div>`;
+          setTimeout(()=>{
+            if(!document.getElementById('sellerModal').classList.contains('open')) return;
+            sellerEmail = v;
+            saveState('fieldstone_seller_email', sellerEmail);
+            showToast("Google account connected");
+            sellerStep = 'form';
+            renderSellerModal();
+          }, 1400);
+        }, 1100);
+      };
+      btn.addEventListener('click', submit);
+      input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); submit(); } });
+      if(!(window.matchMedia && window.matchMedia('(hover:none)').matches)) setTimeout(()=> input.focus(), 380);
+    } else {
+      modal.innerHTML = `
+        <button class="modal-close" id="sellerClose" aria-label="Close">×</button>
+        <div class="seller-body">
+          <div class="seller-connected-note">
+            <div class="sc-left"><span class="sc-avatar">${esc(nameFromEmail(sellerEmail).charAt(0).toUpperCase())}</span><div><strong>${esc(nameFromEmail(sellerEmail))}</strong><small>${esc(sellerEmail)}</small></div></div>
+            <button id="disconnectBtn">Disconnect</button>
+          </div>
+          <h2>List a new item</h2>
+          <div class="form-row">
+            <div class="form-group"><label>Item name</label><input type="text" id="fName" placeholder="Hand-thrown vase"></div>
+            <div class="form-group"><label>Price ($)</label><input type="number" id="fPrice" min="1" step="0.5" placeholder="42"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Category</label>
+              <select id="fCat">${CATEGORIES.filter(c=>c!=='All').map(c=>`<option value="${c}">${c}</option>`).join('')}</select>
+            </div>
+            <div class="form-group"><label>Item size</label>
+              <select id="fSize">
+                <option value="Small">Small (up to 300 in stock)</option>
+                <option value="Medium" selected>Medium (up to 125 in stock)</option>
+                <option value="Large">Large (up to 80 in stock)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Stock quantity</label>
+            <input type="number" id="fStock" min="1" value="5" max="125">
+            <div class="stock-hint" id="stockHint">Max 125 for medium items</div>
+          </div>
+          <div class="form-group"><label>Condition</label><select id="fCondition">${CONDITIONS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Shop / maker name</label><input type="text" id="fMaker" placeholder="e.g. Willow &amp; Ash Studio"></div>
+          <div class="form-group"><label>Description</label><textarea id="fDesc" placeholder="What makes it worth buying? Materials, process, care tips…"></textarea></div>
+          <div class="form-group">
+            <label class="check-row" style="padding:0;"><input type="checkbox" id="fBrand"> This is a brand-name or designer item</label>
+            <div class="brand-hint" id="brandHint" style="display:none;">Cars, motorcycles, and brand/designer items need a photo and must be priced above $${BRAND_MIN_PRICE}.</div>
+          </div>
+          <div class="form-group">
+            <label>Photo <span>(optional unless required above)</span></label>
+            <div class="image-upload-row">
+              <div class="image-preview" id="imagePreview"><span>No photo</span></div>
+              <label class="upload-btn" for="fImage">📷 Add image of the item</label>
+              <input type="file" id="fImage" accept="image/*" style="display:none;">
+            </div>
+            <div class="discount-error" id="imageError" style="display:none;"></div>
+          </div>
+          <div class="form-group">
+            <label>Swatch color <span>(used if no photo is added)</span></label>
+            <input type="color" id="fColor" value="#8A6D4B" style="height:42px; padding:4px;">
+          </div>
+          <div class="form-group">
+            <label>Tags <span>(optional, helps it show up in "Picked for you")</span></label>
+            <div class="tag-grid" id="fTagGrid">
+              ${TAG_OPTIONS.filter(t=>t.key!==UNDER30_KEY).map(t=>`<button type="button" class="tag-chip" data-tag="${t.key}">${t.emoji} ${t.key}</button>`).join('')}
+            </div>
+          </div>
+          <div class="discount-error" id="listingError" style="display:none;"></div>
+          <button class="modal-add-btn" id="submitListingBtn" style="margin-top:6px;">List item</button>
+        </div>
+      `;
+      document.getElementById('sellerClose').addEventListener('click', closeAllModals);
+      document.getElementById('disconnectBtn').addEventListener('click', ()=>{
+        sellerEmail = null;
+        saveState('fieldstone_seller_email', null);
+        sellerStep = 'connect';
+        renderSellerModal();
+      });
+      modal.querySelectorAll('#fTagGrid .tag-chip').forEach(chip=>{
+        chip.addEventListener('click', ()=>{
+          const tag = chip.dataset.tag;
+          if(sellerTags.has(tag)) sellerTags.delete(tag); else sellerTags.add(tag);
+          chip.classList.toggle('active');
+        });
+      });
+      document.getElementById('fCat').addEventListener('change', refreshFormHints);
+      document.getElementById('fSize').addEventListener('change', refreshFormHints);
+      document.getElementById('fPrice').addEventListener('input', refreshFormHints);
+      document.getElementById('fBrand').addEventListener('change', refreshFormHints);
+      refreshFormHints();
+      document.getElementById('fImage').addEventListener('change', handleImageUpload);
+      document.getElementById('submitListingBtn').addEventListener('click', submitListing);
+    }
+  }
+
+  function refreshFormHints(){
+    const cat = document.getElementById('fCat').value;
+    const isVehicle = VEHICLE_CATS.includes(cat);
+    const price = parseFloat(document.getElementById('fPrice').value) || 0;
+    const sizeSelect = document.getElementById('fSize');
+    sizeSelect.disabled = isVehicle;
+    if(isVehicle) sizeSelect.value = 'Large';
+    const size = sizeSelect.value;
+
+    const stockInput = document.getElementById('fStock');
+    const stockHint = document.getElementById('stockHint');
+    if(isVehicle && price > VEHICLE_HIGH_VALUE_THRESHOLD){
+      stockInput.max = VEHICLE_HIGH_VALUE_MAX;
+      stockHint.textContent = `Vehicles over $${VEHICLE_HIGH_VALUE_THRESHOLD.toLocaleString()} are limited to ${VEHICLE_HIGH_VALUE_MIN} to ${VEHICLE_HIGH_VALUE_MAX} in stock.`;
+    } else {
+      const limit = SIZE_LIMITS[size];
+      stockInput.max = limit;
+      stockHint.textContent = `Max ${limit} for ${size.toLowerCase()} items`;
+    }
+
+    const brandCheckbox = document.getElementById('fBrand');
+    if(isVehicle){ brandCheckbox.checked = true; brandCheckbox.disabled = true; }
+    else{ brandCheckbox.disabled = false; }
+    const brandRequired = isVehicle || brandCheckbox.checked;
+    document.getElementById('brandHint').style.display = brandRequired ? 'block' : 'none';
+  }
+
+  function handleImageUpload(e){
+    const file = e.target.files[0];
+    const errEl = document.getElementById('imageError');
+    errEl.style.display = 'none';
+    if(!file) return;
+    if(!file.type.startsWith('image/')){
+      errEl.textContent = "Please choose an image file.";
+      errEl.style.display = 'block';
+      return;
+    }
+    if(file.size > 8 * 1024 * 1024){
+      errEl.textContent = "That image is too large. Please choose one under 8MB.";
+      errEl.style.display = 'block';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const maxDim = 640;
+        let w = img.width, h = img.height;
+        if(w > h && w > maxDim){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else if(h >= w && h > maxDim){ w = Math.round(w * maxDim / h); h = maxDim; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        pendingImageDataUrl = dataUrl;
+        const preview = document.getElementById('imagePreview');
+        if(preview) preview.innerHTML = `<img src="${dataUrl}" alt="Preview">`;
+      };
+      img.onerror = ()=>{
+        errEl.textContent = "Couldn't read that image. Please try another file.";
+        errEl.style.display = 'block';
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function submitListing(){
+    const name = document.getElementById('fName').value.trim();
+    const price = parseFloat(document.getElementById('fPrice').value);
+    const cat = document.getElementById('fCat').value;
+    let size = document.getElementById('fSize').value;
+    let stock = parseInt(document.getElementById('fStock').value);
+    const maker = document.getElementById('fMaker').value.trim() || sellerEmail.split('@')[0];
+    const desc = document.getElementById('fDesc').value.trim() || "A handmade piece from an independent Fieldstone maker.";
+    const color = document.getElementById('fColor').value;
+    const condition = document.getElementById('fCondition').value;
+    const isBrandChecked = document.getElementById('fBrand').checked;
+    const errEl = document.getElementById('listingError');
+    const isVehicle = VEHICLE_CATS.includes(cat);
+
+    if(!name || !price || price<=0 || !stock || stock<=0){
+      errEl.textContent = "Fill in an item name, a price above $0, and at least 1 in stock.";
+      errEl.style.display = 'block';
+      return;
+    }
+
+    const brandRequired = isVehicle || isBrandChecked;
+    if(brandRequired){
+      if(!pendingImageDataUrl){
+        errEl.textContent = "Cars, motorcycles, and brand-name or designer items need a photo before they can be listed.";
+        errEl.style.display = 'block';
+        return;
+      }
+      if(price <= BRAND_MIN_PRICE){
+        errEl.textContent = `Cars, motorcycles, and brand-name or designer items must be priced above $${BRAND_MIN_PRICE}.`;
+        errEl.style.display = 'block';
+        return;
+      }
+    }
+
+    let vehicleAdjustNote = "";
+    if(isVehicle){
+      size = 'Large';
+      if(price > VEHICLE_HIGH_VALUE_THRESHOLD){
+        const clamped = Math.min(Math.max(stock, VEHICLE_HIGH_VALUE_MIN), VEHICLE_HIGH_VALUE_MAX);
+        if(clamped !== stock) vehicleAdjustNote = ` Stock was set to ${clamped} because vehicles over $100k are limited to 3 to 6 in stock.`;
+        stock = clamped;
+      } else if(stock > SIZE_LIMITS.Large){
+        errEl.textContent = `Large items are capped at ${SIZE_LIMITS.Large} in stock.`;
+        errEl.style.display = 'block';
+        return;
+      }
+    } else {
+      const limit = SIZE_LIMITS[size];
+      if(stock > limit){
+        errEl.textContent = `${size} items are capped at ${limit} in stock. Lower the quantity or choose a different size.`;
+        errEl.style.display = 'block';
+        return;
+      }
+    }
+
+    const newProduct = {
+      id: PRODUCTS.length ? Math.max(...PRODUCTS.map(p=>p.id)) + 1 : 1,
+      name, maker, price, cat, size, desc, color, condition,
+      image: pendingImageDataUrl || null,
+      rating: 5.0, reviews: 0, stock, lastStock: stock,
+      tags: Array.from(sellerTags),
+      isUserListing: true,
+      isBrand: brandRequired
+    };
+    PRODUCTS.push(newProduct);
+    userListings.push(newProduct);
+    saveState('fieldstone_listings', userListings);
+    pendingImageDataUrl = null;
+    closeAllModals();
+    renderCategories();
+    renderGrid();
+    showToast(`🎉 ${name} is live on Fieldstone.${vehicleAdjustNote}`);
+    mascotReact('list');
+  }
+
+  function removeListing(id){
+    PRODUCTS = PRODUCTS.filter(p=>p.id!==id);
+    userListings = userListings.filter(p=>p.id!==id);
+    saveState('fieldstone_listings', userListings);
+    closeAllModals();
+    renderCategories();
+    renderGrid();
+    showToast("Listing removed");
+  }
+
+  document.getElementById('sellBtn').addEventListener('click', openSeller);
+
+  // ---------- mascot ----------
+  const mascot = {
+    wrap: document.getElementById('mascotWrap'),
+    btn: document.getElementById('mascotBtn'),
+    bubble: document.getElementById('mascotBubble'),
+    pupilL: document.getElementById('pupilL'),
+    pupilR: document.getElementById('pupilR'),
+    mouth: document.getElementById('mascotMouth'),
+    tipIndex: 0, bubbleTimer: null, sayLock: 0, timers: {},
+    asleep: false, lastActive: Date.now(), x: 0,
+    trackQueued: false, lookLock: false, loopStarted: false, started: false
+  };
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOUTHS = {
+    neutral:{d:"M38 66 Q50 76 62 66", fill:"none"},
+    happy:{d:"M35 63 Q50 85 65 63 Z", fill:"#8B2E3C"},
+    wow:{d:"M45.5 65 Q50 77 54.5 65 Q50 59 45.5 65 Z", fill:"#8B2E3C"},
+    sleepy:{d:"M42 69 Q50 71 58 69", fill:"none"}
+  };
+  const BODY_ANIMS = ['hop','wiggle','spin'];
+  const pick = (arr)=> arr[Math.floor(Math.random()*arr.length)];
+
+  function mascotMood(name){
+    const m = MOUTHS[name] || MOUTHS.neutral;
+    mascot.mouth.setAttribute('d', m.d);
+    mascot.mouth.setAttribute('fill', m.fill);
+  }
+  function mascotAnim(cls, ms){
+    if(BODY_ANIMS.includes(cls)) BODY_ANIMS.forEach(c=> mascot.btn.classList.remove(c));
+    else mascot.btn.classList.remove(cls);
+    void mascot.btn.offsetWidth;
+    mascot.btn.classList.add(cls);
+    clearTimeout(mascot.timers[cls]);
+    mascot.timers[cls] = setTimeout(()=> mascot.btn.classList.remove(cls), ms);
+  }
+  function mascotEmit(list){
+    for(let i=0;i<6;i++){
+      const s = document.createElement('span');
+      s.className = 'mascot-particle';
+      s.textContent = list[i % list.length];
+      s.style.setProperty('--dx', (Math.random()*90 - 20) + 'px');
+      s.style.left = (10 + Math.random()*34) + 'px';
+      s.style.animationDelay = (i*80) + 'ms';
+      mascot.wrap.appendChild(s);
+      setTimeout(()=> s.remove(), 1900);
+    }
+  }
+  function hideBubble(){
+    mascot.bubble.classList.remove('show');
+    clearTimeout(mascot.bubbleTimer);
+  }
+  function mascotSay(text, ms, force){
+    const now = Date.now();
+    if(!force && now < mascot.sayLock) return;
+    mascot.sayLock = now + 1800;
+    mascot.bubble.innerHTML = `<button class="mascot-bubble-close" aria-label="Dismiss">×</button>${text}`;
+    mascot.bubble.classList.add('show');
+    mascot.bubble.querySelector('.mascot-bubble-close').addEventListener('click', (e)=>{ e.stopPropagation(); hideBubble(); });
+    clearTimeout(mascot.bubbleTimer);
+    mascot.bubbleTimer = setTimeout(hideBubble, ms || 4500);
+  }
+  function showMascotTip(advance){
+    if(advance) mascot.tipIndex = (mascot.tipIndex + 1) % MASCOT_TIPS.length;
+    mascotSay(MASCOT_TIPS[mascot.tipIndex], 5000, true);
+  }
+
+  // eyes follow the cursor / finger
+  function mascotLook(ox, oy){
+    mascot.pupilL.setAttribute('cx', 37 + ox); mascot.pupilL.setAttribute('cy', 50 + oy);
+    mascot.pupilR.setAttribute('cx', 63 + ox); mascot.pupilR.setAttribute('cy', 50 + oy);
+  }
+  function mascotLookAtPoint(x, y){
+    const r = mascot.btn.getBoundingClientRect();
+    const dx = x - (r.left + r.width/2), dy = y - (r.top + r.height/2);
+    const dist = Math.hypot(dx, dy) || 1;
+    const k = Math.min(1, dist/140), max = 2.8;
+    mascotLook(dx/dist*max*k, dy/dist*max*k);
+  }
+  document.addEventListener('mousemove', (e)=>{
+    mascotActivity();
+    if(mascot.trackQueued || mascot.lookLock || mascot.asleep) return;
+    mascot.trackQueued = true;
+    requestAnimationFrame(()=>{ mascotLookAtPoint(e.clientX, e.clientY); mascot.trackQueued = false; });
+  });
+  document.addEventListener('touchstart', (e)=>{
+    mascotActivity();
+    const t = e.touches[0];
+    if(t && !mascot.lookLock && !mascot.asleep) mascotLookAtPoint(t.clientX, t.clientY);
+  }, {passive:true});
+  ['keydown','click','scroll'].forEach(ev=> document.addEventListener(ev, mascotActivity, {passive:true}));
+
+  // sleepy after a while with no activity, wakes on any input
+  function mascotActivity(){
+    mascot.lastActive = Date.now();
+    if(mascot.asleep) mascotWake();
+  }
+  function mascotSleep(){
+    if(mascot.asleep) return;
+    mascot.asleep = true;
+    mascot.wrap.classList.add('asleep');
+    mascotMood('sleepy'); mascotLook(0, 1.5); hideBubble();
+  }
+  function mascotWake(){
+    if(!mascot.asleep) return;
+    mascot.asleep = false;
+    mascot.wrap.classList.remove('asleep');
+    mascotMood('happy');
+    setTimeout(()=> mascotMood('neutral'), 1600);
+    mascotAnim('hop', 750);
+    mascotSay("Oh, you're back! 👋", 2800, true);
+  }
+  setInterval(()=>{ if(!mascot.asleep && Date.now() - mascot.lastActive > 60000) mascotSleep(); }, 5000);
+
+  // wanders a little along the bottom edge
+  function mascotWalk(){
+    const max = window.innerWidth < 640 ? 44 : 120;
+    const nx = Math.round(Math.random()*max);
+    if(Math.abs(nx - mascot.x) < 24) return;
+    const dir = nx > mascot.x ? 1 : -1;
+    mascot.x = nx;
+    mascot.wrap.classList.add('walking');
+    mascot.lookLock = true; mascotLook(dir*2.6, 0);
+    mascot.wrap.style.transform = `translateX(${nx}px)`;
+    setTimeout(()=>{ mascot.wrap.classList.remove('walking'); mascot.lookLock = false; }, 1700);
+  }
+
+  // random idle behaviour so it never just sits there
+  function mascotIdleLoop(){
+    setTimeout(()=>{
+      if(!mascot.asleep && !document.hidden && !reduceMotion){
+        const r = Math.random();
+        if(r < .25){
+          mascot.lookLock = true;
+          mascotLook(Math.random()*5.6 - 2.8, Math.random()*3 - 1.5);
+          setTimeout(()=>{ mascot.lookLock = false; }, 1500);
+        } else if(r < .45){ mascotAnim('wiggle', 700); }
+        else if(r < .62){ mascotAnim('hop', 750); }
+        else if(r < .78){
+          mascotAnim('wave', 2200); mascotMood('happy');
+          setTimeout(()=> mascotMood('neutral'), 1900);
+        } else { mascotWalk(); }
+      }
+      mascotIdleLoop();
+    }, 3500 + Math.random()*4500);
+  }
+
+  // reacts to what the shopper does
+  function mascotReact(type, extra){
+    if(mascot.asleep){ mascot.asleep = false; mascot.wrap.classList.remove('asleep'); }
+    mascot.lastActive = Date.now();
+    switch(type){
+      case 'cart':
+        mascotAnim('hop', 750); mascotMood('happy'); mascotEmit(['🛍️','✨']);
+        mascotSay(pick(["Great pick! 🛍️","Added. Nice choice!","Ooh, good taste!"]), 2600, true); break;
+      case 'fav':
+        mascotAnim('wiggle', 650); mascotMood('happy'); mascotEmit(['❤️','💖']);
+        mascotSay("Saved to your favorites! 💖", 2400, true); break;
+      case 'sub':
+        mascotAnim('spin', 900); mascotMood('happy'); mascotEmit(['🎉','✨','⭐']);
+        mascotSay("Welcome to Fieldstone+! 🎉", 3200, true); break;
+      case 'list':
+        mascotAnim('hop', 750); mascotMood('happy'); mascotEmit(['🎉','🪨']);
+        mascotSay("Your item is live! 🎉", 3000, true); break;
+      case 'checkout':
+        mascotAnim('spin', 900); mascotMood('happy'); mascotEmit(['🎉','📦','✨']);
+        mascotSay("Order placed. Thank you! 💛", 3400, true); break;
+      case 'category':
+        if(extra && extra !== 'All' && Math.random() < .4){
+          mascotAnim('wiggle', 600); mascotSay(`Browsing ${extra}? Nice!`, 2400);
+        } break;
+    }
+    setTimeout(()=>{ if(!mascot.asleep) mascotMood('neutral'); }, 1800);
+  }
+
+  mascot.btn.addEventListener('mouseenter', ()=>{ if(!mascot.asleep){ mascotMood('happy'); mascotAnim('wiggle', 600); } });
+  mascot.btn.addEventListener('mouseleave', ()=>{ if(!mascot.asleep) mascotMood('neutral'); });
+  mascot.btn.addEventListener('click', ()=>{
+    mascotActivity();
+    showMascotTip(true);
+    mascotAnim('hop', 750); mascotMood('happy'); mascotEmit(['✨','💛']);
+    setTimeout(()=> mascotMood('neutral'), 1500);
+  });
+
+  // gentle nudges while the shopper is around
+  setInterval(()=>{
+    if(!mascot.started || mascot.asleep || document.hidden) return;
+    if(mascot.bubble.classList.contains('show')) return;
+    if(Date.now() - mascot.lastActive > 35000) return;
+    const cartCount = Object.values(cart).reduce((a,b)=>a+b,0);
+    if(cartCount > 0 && Math.random() < .5) mascotSay("Your cart's waiting. Ready to check out? 🛒", 4200);
+    else if(PRODUCTS.length === 0) mascotSay("It's quiet in here. List something to get things started!", 4500);
+    else showMascotTip(true);
+  }, 40000);
+
+  function initMascotGreeting(){
+    mascot.started = true;
+    if(!mascot.loopStarted){ mascot.loopStarted = true; mascotIdleLoop(); }
+    setTimeout(()=>{
+      mascotAnim('wave', 2200); mascotMood('happy');
+      showMascotTip(false);
+      setTimeout(()=> mascotMood('neutral'), 2000);
+    }, 900);
+  }
+
+  
+// ---------- onboarding ----------
+  let obReplay = false;
+  let obStep = 0;
+  const OB_STEPS = ['greeting','explain','team','terms'];
+  const OB_PEBBLE = `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs><linearGradient id="obStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E4D5B8"/><stop offset="100%" stop-color="#A98C63"/></linearGradient></defs>
+      <ellipse cx="12" cy="62" rx="7" ry="11" fill="#B09468"/><ellipse cx="88" cy="62" rx="7" ry="11" fill="#B09468"/>
+      <ellipse cx="50" cy="56" rx="38" ry="32" fill="url(#obStone)"/>
+      <ellipse cx="37" cy="38" rx="12" ry="5.5" fill="#fff" opacity="0.22"/>
+      <circle cx="29" cy="63" r="6.5" fill="#FF9E8A" opacity="0.6"/><circle cx="71" cy="63" r="6.5" fill="#FF9E8A" opacity="0.6"/>
+      <g class="ob-eye"><circle cx="37" cy="50" r="7.5" fill="#fff"/><circle cx="38" cy="50.5" r="4.2" fill="#12131A"/><circle cx="39.6" cy="48.6" r="1.3" fill="#fff"/></g>
+      <g class="ob-eye"><circle cx="63" cy="50" r="7.5" fill="#fff"/><circle cx="64" cy="50.5" r="4.2" fill="#12131A"/><circle cx="65.6" cy="48.6" r="1.3" fill="#fff"/></g>
+      <path d="M35 63 Q50 85 65 63 Z" fill="#8B2E3C" stroke="#12131A" stroke-width="3" stroke-linejoin="round"/>
+    </svg>`;
+  const OB_ARROW = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+
+  const obw = (text, i, extra)=> `<span class="ob-w ${extra||''}" style="--i:${i}">${text}</span>`;
+  const obOn = (id, fn)=> document.getElementById(id).addEventListener('click', fn);
+
+  function obSet(html){
+    document.getElementById('onboardPanel').innerHTML = html;
+    document.getElementById('obDots').innerHTML = OB_STEPS.map((_,i)=>`<span class="ob-dot ${i===obStep?'on':''} ${i<obStep?'done':''}"></span>`).join('');
+  }
+
+  // fades the current panel out to the left, resizes the card, then brings the next one in from the right
+  function obSwap(renderFn){
+    const card = document.getElementById('obCard');
+    const panel = document.getElementById('onboardPanel');
+    const h0 = card.offsetHeight;
+    panel.classList.add('leaving');
+    setTimeout(()=>{
+      renderFn();
+      panel.classList.remove('leaving');
+      panel.classList.add('pre');
+      card.style.height = 'auto';
+      const h1 = card.offsetHeight;
+      card.style.height = h0 + 'px';
+      void card.offsetHeight;
+      card.style.transition = 'height .55s cubic-bezier(.22,1,.36,1)';
+      card.style.height = h1 + 'px';
+      void panel.offsetHeight;
+      panel.classList.remove('pre');
+      card.scrollTop = 0;
+      setTimeout(()=>{ card.style.height = ''; card.style.transition = ''; }, 580);
+    }, 340);
+  }
+  function obGo(n){
+    const fns = [renderOnboardGreeting, renderOnboardExplain, renderOnboardTeam, renderOnboardTerms];
+    obSwap(()=> fns[n]());
+  }
+
+  function renderOnboardGreeting(){
+    obStep = 0;
+    obSet(`
+      <div class="ob-pebble">${OB_PEBBLE}<span class="ob-shadow"></span></div>
+      <div class="ob-eyebrow ob-in" style="--i:0">${obReplay ? 'Quick tour' : 'Welcome'}</div>
+      <h1 class="ob-title">${obw('Shop',1)} ${obw('independent',2)} ${obw('makers,',3)} ${obw('meet',4)} ${obw('Fieldstone.',5,'ob-grad')}</h1>
+      <p class="ob-lede ob-in" style="--i:6">From handmade goods to vehicles, watches, and jewelry, all in one calm, curated marketplace.</p>
+      <div class="ob-actions ob-in" style="--i:7">
+        <button class="ob-btn primary" id="obStart"><span>See how it works</span>${OB_ARROW}</button>
+        <button class="ob-btn ghost" id="obSkip">${obReplay ? 'Close' : 'Skip'}</button>
+      </div>
+    `);
+    obOn('obStart', ()=> obGo(1));
+    obOn('obSkip', ()=> obReplay ? closeOnboarding() : obGo(3));
+  }
+
+  function renderOnboardExplain(){
+    obStep = 1;
+    const feats = [
+      ['🔍','Browse and discover','Filter by category, maker, condition, rating, and price, or take the quiz for picks made for you.'],
+      ['🛍️','List your goods','Sign in with Gmail, add photos, and manage your own stock. Wrong category? Change it anytime.'],
+      ['✨','Fieldstone+',`Items over $${SUBSCRIPTION_PRICE_THRESHOLD} need a membership: ${money(SUB_MONTHLY)}/month or ${money(SUB_YEARLY)}/year, with ${subPct()}% off every order.`],
+      ['📦','Simple checkout','This is a demo store. Checkout is simulated and nothing is really charged.'],
+    ];
+    obSet(`
+      <div class="ob-eyebrow ob-in" style="--i:0">How it works</div>
+      <h1 class="ob-title">${obw('Four',1)} ${obw('things',2)} ${obw('to',3)} ${obw('know.',4,'ob-grad')}</h1>
+      <div class="ob-features">
+        ${feats.map((f,i)=>`<div class="ob-feature ob-in" style="--i:${i+3}"><span class="ob-ficon">${f[0]}</span><div><strong>${f[1]}</strong><p>${f[2]}</p></div></div>`).join('')}
+      </div>
+      <div class="ob-actions ob-in" style="--i:8">
+        <button class="ob-btn ghost" id="obBack">Back</button>
+        <button class="ob-btn primary" id="obNext"><span>Meet the studio</span>${OB_ARROW}</button>
+      </div>
+    `);
+    obOn('obBack', ()=> obGo(0));
+    obOn('obNext', ()=> obGo(2));
+  }
+
+  function renderOnboardTeam(){
+    obStep = 2;
+    obSet(`
+      <div class="ob-eyebrow ob-in" style="--i:0">Fieldstone Studio</div>
+      <h1 class="ob-title">${obw('Meet',1)} ${obw('the',2)} ${obw('people',3)} ${obw('behind',4)} ${obw('it.',5,'ob-grad')}</h1>
+      <div class="ob-team">
+        ${TEAM.map((m,i)=>`<div class="ob-member ob-in ${m.lead?'lead':''}" style="--i:${i+3}"><span class="avatar" style="${avatarStyle(m.hue)}">${initials(m.name)}</span><div><strong>${m.name}</strong><small>${m.role}</small></div>${m.lead?'<em>Lead</em>':''}</div>`).join('')}
+      </div>
+      <div class="ob-claude ob-in" style="--i:12">✦ Built with the help of Claude AI, made by Anthropic.</div>
+      <div class="ob-actions ob-in" style="--i:13">
+        <button class="ob-btn ghost" id="obBack">Back</button>
+        <button class="ob-btn primary" id="obNext"><span>${obReplay ? 'Done' : 'Continue'}</span>${OB_ARROW}</button>
+      </div>
+    `);
+    obOn('obBack', ()=> obGo(1));
+    obOn('obNext', ()=> obReplay ? closeOnboarding() : obGo(3));
+  }
+
+  function renderOnboardTerms(){
+    obStep = 3;
+    obSet(`
+      <div class="ob-eyebrow ob-in" style="--i:0">One last thing</div>
+      <h1 class="ob-title">${obw('Terms',1)} ${obw('of',2)} ${obw('policy.',3,'ob-grad')}</h1>
+      <div class="ob-terms ob-in" style="--i:4">${TERMS_HTML}</div>
+      <label class="ob-check ob-in" style="--i:5">
+        <input type="checkbox" id="obAgreeCheck">
+        <span class="ob-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span>I have read and agree to the Terms of Policy</span>
+      </label>
+      <div class="ob-actions ob-in" style="--i:6">
+        <button class="ob-btn ghost" id="obBack">Back</button>
+        <button class="ob-btn primary" id="obAgreeBtn" disabled><span>Agree and enter Fieldstone</span>${OB_ARROW}</button>
+      </div>
+    `);
+    const cb = document.getElementById('obAgreeCheck');
+    const agree = document.getElementById('obAgreeBtn');
+    cb.addEventListener('change', ()=>{ agree.disabled = !cb.checked; });
+    obOn('obBack', ()=> obGo(2));
+    agree.addEventListener('click', ()=>{
+      saveState('fieldstone_onboarded', true);
+      closeOnboarding();
+    });
+  }
+
+  function buildCredits(){
+    const items = TEAM.map(m=>`<span class="ob-chip"><i style="${avatarStyle(m.hue)}">${initials(m.name)}</i><b>${m.name}</b><em>${m.role}</em></span>`).join('');
+    document.getElementById('obCredits').innerHTML = `
+      <div class="ob-credit-label"><strong>Built by Fieldstone Studio</strong><span>with the help of Claude AI, made by Anthropic</span></div>
+      <div class="ob-marquee"><div class="ob-track">${items}${items}</div></div>`;
+  }
+
+  function startOnboarding(replay){
+    obReplay = !!replay;
+    const ov = document.getElementById('onboardOverlay');
+    ov.classList.remove('closing');
+    ov.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    buildCredits();
+    renderOnboardGreeting();
+  }
+
+  function closeOnboarding(){
+    const ov = document.getElementById('onboardOverlay');
+    ov.classList.add('closing');
+    setTimeout(()=>{
+      ov.style.display = 'none';
+      ov.classList.remove('closing');
+      document.body.style.overflow = '';
+      if(!obReplay) initMascotGreeting();
+    }, 820);
+  }
+
+  (function(){
+    const ov = document.getElementById('onboardOverlay');
+    ov.addEventListener('pointermove', (e)=>{
+      const x = e.clientX / window.innerWidth, y = e.clientY / window.innerHeight;
+      ov.style.setProperty('--mx', (x*100).toFixed(1) + '%');
+      ov.style.setProperty('--my', (y*100).toFixed(1) + '%');
+      ov.style.setProperty('--px', (x - 0.5).toFixed(3));
+      ov.style.setProperty('--py', (y - 0.5).toFixed(3));
+    });
+  })();
+
+  
+  // ---------- sidebar (mobile slide-in) ----------
+  const sidebarEl = document.getElementById('sidebar');
+  function openSidebar(){
+    sidebarEl.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar(){
+    sidebarEl.classList.remove('open');
+    if(!drawer.classList.contains('open') && !document.querySelector('.modal.open')){
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  document.getElementById('filterToggle').addEventListener('click', openSidebar);
+  document.getElementById('closeSidebar').addEventListener('click', closeSidebar);
+
+  // ---------- modal / overlay plumbing ----------
+  function openOverlayFor(modalEl){
+    closeSidebar();
+    overlay.classList.add('open');
+    document.querySelectorAll('.modal').forEach(m=> m!==modalEl && m.classList.remove('open'));
+    modalEl.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAllModals(){
+    document.querySelectorAll('.modal').forEach(m=> m.classList.remove('open'));
+    if(!drawer.classList.contains('open') && !sidebarEl.classList.contains('open')){
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    currentModalId = null;
+    pendingCartAction = null;
+  }
+
+  function showToast(msg){
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(()=> toast.classList.remove('show'), 1800);
+  }
+
+  // ---------- drawer ----------
+  const overlay = document.getElementById('overlay');
+  const drawer = document.getElementById('drawer');
+  function openDrawer(){
+    closeAllModals();
+    closeSidebar();
+    overlay.classList.add('open');
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    if(!sidebarEl.classList.contains('open') && !document.querySelector('.modal.open')){
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  document.getElementById('openCart').addEventListener('click', openDrawer);
+  document.getElementById('closeCart').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', ()=>{
+    closeDrawer();
+    closeAllModals();
+    closeSidebar();
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      closeDrawer();
+      closeAllModals();
+      closeSidebar();
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ---------- search ----------
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  searchInput.addEventListener('input', (e)=>{
+    query = e.target.value;
+    searchClear.classList.toggle('show', query.length > 0);
+    renderGrid();
+  });
+  searchClear.addEventListener('click', ()=>{
+    query = "";
+    searchInput.value = "";
+    searchClear.classList.remove('show');
+    searchInput.focus();
+    renderGrid();
+  });
+
+  const priceRange = document.getElementById('priceRange');
+  const priceLabel = document.getElementById('priceLabel');
+  priceRange.addEventListener('input', (e)=>{
+    maxPrice = parseInt(e.target.value);
+    priceLabel.textContent = maxPrice >= 100 ? '$100+' : `$${maxPrice}`;
+    renderGrid();
+  });
+
+  document.getElementById('inStockOnly').addEventListener('change', (e)=>{
+    inStockOnly = e.target.checked;
+    renderGrid();
+  });
+
+  document.getElementById('sortSelect').addEventListener('change', (e)=>{
+    sortBy = e.target.value;
+    renderGrid();
+  });
+
+  document.getElementById('clearFilters').addEventListener('click', ()=>{
+    activeCat = "All"; query = ""; maxPrice = 100; inStockOnly = false; sortBy = "featured"; showFavsOnly = false; minRating = 0; makerFilter = null; conditionFilter = 'All'; sizeFilter = 'All'; priceBand = null; onlyMine = false; under60Only = false; topRatedOnly = false; lowStockOnly = false; showAllCats = false;
+    searchInput.value = "";
+    searchClear.classList.remove('show');
+    priceRange.value = 100; priceLabel.textContent = "$100+";
+    document.getElementById('inStockOnly').checked = false;
+    document.getElementById('sortSelect').value = "featured";
+    updateFavUI();
+    renderCategories();
+    renderRatingFilter();
+    updateRatingLabel();
+    renderGrid();
+    updateBreadcrumb();
+  });
+
+  document.getElementById('crumbHome').addEventListener('click', ()=>{
+    activeCat = "All"; showFavsOnly = false;
+    updateFavUI();
+    renderCategories();
+    renderGrid();
+    updateBreadcrumb();
+  });
+
+  document.getElementById('logoBtn').addEventListener('click', ()=>{
+    activeCat = "All"; query = ""; showFavsOnly = false;
+    searchInput.value = ""; searchClear.classList.remove('show');
+    updateFavUI();
+    renderCategories();
+    renderGrid();
+    updateBreadcrumb();
+  });
+
+  renderCategories();
+  renderRatingFilter();
+  updateRatingLabel();
+  renderPrefBlock();
+  renderSubBlock();
+  renderGrid();
+  updateCartUI();
+  updateFavUI();
+
+  if(!loadState('fieldstone_onboarded', false)){
+    startOnboarding(false);
+  } else {
+    initMascotGreeting();
+  }
+</script>
+
+</body>
+</html>
